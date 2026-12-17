@@ -1,0 +1,26 @@
+{"seq": 1, "ts": "2026-12-18T09:00:00Z", "t": 0, "type": "run_start", "run_id": "stub-clean", "mode": "dry-run", "note": "STUB written by the frame agent. Not a run.", "request": null}
+{"seq": 2, "ts": "2026-12-18T09:00:00.300000Z", "t": 300, "type": "hook", "hook": "session-start", "event": "SessionStart", "decision": "allow", "rule": null, "message": "Run started.", "data": {"inputs": {"spec/slice.json": {}, "AGENTS.md": {}, "design-system/rules.md": {}, "design-system/manifest.json": {}, "standards/accessibility.md": {}, "standards/definition-of-done.md": {}, "platform/contract.json": {}}}}
+{"seq": 3, "ts": "2026-12-18T09:00:00.800000Z", "t": 800, "type": "assistant_text", "text": "Stub step: read the spec and the standards.", "scripted": true}
+{"seq": 4, "ts": "2026-12-18T09:00:01.500000Z", "t": 1500, "type": "tool_call", "tool": "Read", "summary": "spec/slice.json", "scripted": true}
+{"seq": 5, "ts": "2026-12-18T09:00:02.200000Z", "t": 2200, "type": "tool_call", "tool": "Read", "summary": "standards/definition-of-done.md", "scripted": true}
+{"seq": 6, "ts": "2026-12-18T09:00:02.900000Z", "t": 2900, "type": "tool_call", "tool": "Read", "summary": "design-system/rules.md", "scripted": true}
+{"seq": 7, "ts": "2026-12-18T09:00:03.600000Z", "t": 3600, "type": "tool_call", "tool": "Read", "summary": "platform/contract.json", "scripted": true}
+{"seq": 8, "ts": "2026-12-18T09:00:07.600000Z", "t": 7600, "type": "tool_call", "tool": "Write", "summary": "flow/screen.js", "scripted": true}
+{"seq": 9, "ts": "2026-12-18T09:00:07.660000Z", "t": 7660, "type": "hook", "hook": "path-guard", "event": "PreToolUse", "tool": "Write", "target": "flow/screen.js", "decision": "allow", "rule": "AGENTS.md rule 2", "message": "Inside the build agent paths."}
+{"seq": 10, "ts": "2026-12-18T09:00:07.720000Z", "t": 7720, "type": "hook", "hook": "build-check", "event": "PostToolUse", "tool": "Write", "target": "flow/screen.js", "decision": "feedback", "rule": "design-system/rules.md rule 2", "message": "1 finding under design-system/rules.md rule 2: flow/screen.js sets a style attribute."}
+{"seq": 11, "ts": "2026-12-18T09:00:10.720000Z", "t": 10720, "type": "tool_call", "tool": "Edit", "summary": "flow/screen.js", "scripted": true}
+{"seq": 12, "ts": "2026-12-18T09:00:10.780000Z", "t": 10780, "type": "hook", "hook": "build-check", "event": "PostToolUse", "tool": "Edit", "target": "flow/screen.js", "decision": "allow", "rule": null, "message": "flow/screen.js passed the build check."}
+{"seq": 13, "ts": "2026-12-18T09:00:12.280000Z", "t": 12280, "type": "tool_call", "tool": "Bash", "summary": "git add flow/screen.js && git commit -m \"Build the reading screen\"", "scripted": true}
+{"seq": 14, "ts": "2026-12-18T09:00:14.280000Z", "t": 14280, "type": "stop_attempt"}
+{"seq": 15, "ts": "2026-12-18T09:00:34.280000Z", "t": 34280, "type": "hook", "hook": "done-gate", "event": "Stop", "target": "flow/", "decision": "allow", "rule": "standards/definition-of-done.md", "outcome": "pass", "message": "Done: all tests and checks pass.", "data": {"passed": 8, "failed": 0, "total": 8, "failedIds": [], "guard": {"status": "within", "mode": "stub", "reason": "Shows the reading and the message as given."}}}
+{"seq": 16, "ts": "2026-12-18T09:00:34.290000Z", "t": 34290, "type": "stop_allowed"}
+{"seq": 17, "ts": "2026-12-18T09:00:34.390000Z", "t": 34390, "type": "tests_start"}
+{"seq": 18, "ts": "2026-12-18T09:00:34.790000Z", "t": 34790, "type": "test", "id": "T-R1-AC1", "status": "pass", "message": "Stub result."}
+{"seq": 19, "ts": "2026-12-18T09:00:35.190000Z", "t": 35190, "type": "test", "id": "T-R2-AC1", "status": "pass", "message": "Stub result."}
+{"seq": 20, "ts": "2026-12-18T09:00:35.590000Z", "t": 35590, "type": "test", "id": "T-R2-AC2", "status": "pass", "message": "Stub result."}
+{"seq": 21, "ts": "2026-12-18T09:00:35.990000Z", "t": 35990, "type": "test", "id": "T-R3-AC1", "status": "pass", "message": "Stub result."}
+{"seq": 22, "ts": "2026-12-18T09:00:36.390000Z", "t": 36390, "type": "test", "id": "DOD-DS", "status": "pass", "message": "Stub result."}
+{"seq": 23, "ts": "2026-12-18T09:00:36.790000Z", "t": 36790, "type": "test", "id": "DOD-API", "status": "pass", "message": "Stub result."}
+{"seq": 24, "ts": "2026-12-18T09:00:37.190000Z", "t": 37190, "type": "test", "id": "DOD-A11Y", "status": "pass", "message": "Stub result."}
+{"seq": 25, "ts": "2026-12-18T09:00:37.390000Z", "t": 37390, "type": "tests_end", "passed": 7, "failed": 0, "total": 7, "exit_code": 0}
+{"seq": 26, "ts": "2026-12-18T09:00:37.690000Z", "t": 37690, "type": "run_end", "outcome": "pass", "duration_ms": 37390}

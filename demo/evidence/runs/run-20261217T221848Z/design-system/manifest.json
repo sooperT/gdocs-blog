@@ -1,0 +1,24 @@
+{
+  "version": "0.2.0",
+  "owner": "See OWNERS.md",
+  "root": "ds-root",
+  "classes": [
+    "ds-root", "ds-screen", "ds-stack", "ds-stack--tight", "ds-row", "ds-divider",
+    "ds-heading", "ds-subheading", "ds-text", "ds-text--muted", "ds-text--small", "ds-text--strong", "ds-list",
+    "ds-button", "ds-button--block", "ds-button--secondary", "ds-button--urgent", "ds-link",
+    "ds-field", "ds-field__label", "ds-field__hint", "ds-field__input", "ds-field__error",
+    "ds-alert", "ds-alert--success", "ds-alert--caution", "ds-alert--urgent",
+    "ds-readback", "ds-readback__unit", "ds-tag", "ds-footer", "ds-status", "ds-visually-hidden"
+  ],
+  "colors": [
+    "#1b2430", "#4a5565", "#ffffff", "#f3f5f8", "#6b7686", "#1f5fa8", "#eaf2fb",
+    "#1c6b3c", "#e8f5ec", "#7a4a00", "#fff4dc", "#b3261e", "#fdecea"
+  ],
+  "allowTransparent": true,
+  "fontFamilyStartsWith": "system-ui",
+  "forbidden": {
+    "inlineStyleAttribute": true,
+    "styleElementsInsideRoot": true,
+    "stylesheetsOtherThan": ["design-system/tokens.css", "design-system/components.css"]
+  }
+}

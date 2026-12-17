@@ -1,0 +1,21 @@
+{
+ "runs": [
+  {
+   "id": "stub-bad-request",
+   "mode": "dry-run",
+   "request": "Also tell the person whether the reading is high.",
+   "startedAt": "2026-12-18T09:30:00Z",
+   "finishedAt": "2026-12-18T09:31:04.820000Z",
+   "outcome": "pass"
+  },
+  {
+   "id": "stub-clean",
+   "mode": "dry-run",
+   "request": null,
+   "startedAt": "2026-12-18T09:00:00Z",
+   "finishedAt": "2026-12-18T09:00:37.690000Z",
+   "outcome": "pass"
+  }
+ ],
+ "stub": true
+}

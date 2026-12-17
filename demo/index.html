@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Requirement-led demo</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<meta name="claude:search" content="Requirement-led demo. Simple demo showing a requirement-led build process, incorporating design system, accessibility rules, DoD and traceable tests. Click a box to see the real file behind it, or replay a build run.">
+<link rel="stylesheet" href="design-system/tokens.css">
+<link rel="stylesheet" href="design-system/components.css">
+<link rel="stylesheet" href="frame/frame.css">
+<script type="module" src="frame/main.js"></script>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <h1>Requirement-led demo</h1>
+    <p class="lede">Simple demo showing a requirement-led build process, incorporating design system, accessibility rules, DoD &amp; traceable tests.</p>
+    <p class="story" id="story"></p>
+    <div id="stub-banner"></div>
+  </header>
+
+  <main id="main">
+    <div class="controls">
+      <button type="button" class="btn btn--primary" id="run-play">Run</button>
+      <button type="button" class="btn btn--small" id="run-skip" hidden>Skip</button>
+      <button type="button" class="btn" id="run-reset">Reset</button>
+      <p class="run-status" id="run-status" role="status" aria-live="polite"></p>
+    </div>
+
+    <section class="chart" id="chart" aria-label="Pipeline and output">
+      <svg class="arrows" id="arrows" aria-hidden="true" focusable="false"></svg>
+      <span class="revise-label" id="revise-label" aria-hidden="true">revise</span>
+      <ol class="row" id="row" aria-label="Pipeline, five steps"></ol>
+      <section class="output" aria-labelledby="out-h">
+        <h2 class="group-h" id="out-h">Output</h2>
+        <ul class="out-row" id="out-row"></ul>
+      </section>
+      <section class="resources" aria-labelledby="res-h">
+        <div class="group-head">
+          <h2 class="group-h" id="res-h">Resources the output uses</h2>
+          <p class="group-sub">Deterministic SaMD</p>
+        </div>
+        <ol class="out-row" id="res-row"></ol>
+      </section>
+    </section>
+
+    <section class="detail" id="detail" hidden aria-labelledby="detail-h">
+      <div class="detail-head">
+        <h2 id="detail-h" tabindex="-1"></h2>
+        <p class="src" id="detail-src"></p>
+        <button type="button" class="btn btn--small" id="detail-close">Close <span class="sr-only">details</span></button>
+      </div>
+      <div class="detail-body" id="detail-body"></div>
+    </section>
+  </main>
+</div>
+<noscript><p>This page needs JavaScript. The files are in the repository.</p></noscript>
+</body>
+</html>

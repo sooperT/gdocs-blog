@@ -1,0 +1,9 @@
+{
+ "id": "DOD-IU",
+ "status": "within",
+ "reason": "Shows the reading and the message as given. Nothing flagged.",
+ "findings": [],
+ "model": null,
+ "ranAt": "2026-12-18T09:00:37.690000Z",
+ "mode": "stub"
+}

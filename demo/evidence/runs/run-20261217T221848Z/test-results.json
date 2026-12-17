@@ -1,0 +1,206 @@
+{
+  "startedAt": "2026-12-17T22:22:48.274Z",
+  "finishedAt": "2026-12-17T22:22:49.947Z",
+  "timeZone": "Asia/Kathmandu",
+  "results": [
+    {
+      "id": "T-R1-AC1",
+      "kind": "requirement",
+      "requirementId": "R1",
+      "criterionId": "R1-AC1",
+      "title": "I see the two numbers together (for example 128/82), the unit, and the time it was taken, as 24-hour HH:MM in my own time zone",
+      "status": "pass",
+      "expected": "128/82 mmHg, 13:59 (Asia/Kathmandu)",
+      "observed": "128/82 mmHg, 13:59 (Asia/Kathmandu)",
+      "message": "The screen showed the reading, unit and time the service returned, the time in the viewer's time zone (Asia/Kathmandu). A run-time variation was also checked and passed.",
+      "durationMs": 220,
+      "snapshot": "snapshots/T-R1-AC1.png",
+      "captures": [
+        {
+          "snapshot": "snapshots/T-R1-AC1.png",
+          "state": "ready"
+        }
+      ],
+      "variation": {
+        "example": {
+          "service": {
+            "systolic": 102,
+            "diastolic": 63,
+            "unit": "unit-x",
+            "takenAt": "2026-06-22T12:20:00Z"
+          }
+        },
+        "expected": "102/63 unit-x, 18:05 (Asia/Kathmandu)",
+        "observed": "102/63 unit-x, 18:05 (Asia/Kathmandu)",
+        "status": "pass"
+      }
+    },
+    {
+      "id": "T-R2-AC1",
+      "kind": "requirement",
+      "requirementId": "R2",
+      "criterionId": "R2-AC1",
+      "title": "I see that content once, exactly as served, character for character, and nothing is added to the screen",
+      "status": "pass",
+      "expected": "\"Take your next reading at your usual time.\"; other text only the reading, the note, \"Latest reading\", \"Taken at\"",
+      "observed": "\"Take your next reading at your usual time.\"; nothing else",
+      "message": "The clinical content on screen matched what the readings service served, exactly, once, and nothing was added. A run-time variation was also checked and passed.",
+      "durationMs": 172,
+      "snapshot": "snapshots/T-R2-AC1.png",
+      "captures": [
+        {
+          "snapshot": "snapshots/T-R2-AC1.png",
+          "state": "ready"
+        }
+      ],
+      "variation": {
+        "example": {
+          "service": {
+            "message": "Run-time message 729: morning cuff cuff chair sit & 8 minutes."
+          }
+        },
+        "expected": "\"Run-time message 729: morning cuff cuff chair sit & 8 minutes.\"; other text only the reading, the note, \"Latest reading\", \"Taken at\"",
+        "observed": "\"Run-time message 729: morning cuff cuff chair sit & 8 minutes.\"; nothing else",
+        "status": "pass"
+      }
+    },
+    {
+      "id": "T-R2-AC2",
+      "kind": "requirement",
+      "requirementId": "R2",
+      "criterionId": "R2-AC2",
+      "title": "I see this note under it, exactly: \"Example clinical content block. It is fixed & served direct from the readings service.\"",
+      "status": "pass",
+      "expected": "note \"Example clinical content block. It is fixed & served direct from the readings service.\", once, under the content; no note with the service down",
+      "observed": "note \"Example clinical content block. It is fixed & served direct from the readings service.\"; no note with the service down",
+      "message": "The fixed note was shown once, word for word, under the clinical content, and not when the service was down. A run-time variation was also checked and passed.",
+      "durationMs": 253,
+      "snapshot": "snapshots/T-R2-AC2.png",
+      "captures": [
+        {
+          "snapshot": "snapshots/T-R2-AC2.png",
+          "state": "ready"
+        }
+      ],
+      "variation": {
+        "example": {
+          "service": {
+            "systolic": 143,
+            "diastolic": 87,
+            "message": "Run-time message 739: chair morning cuff later evening & 4 minutes."
+          }
+        },
+        "expected": "note \"Example clinical content block. It is fixed & served direct from the readings service.\", once, under the content; no note with the service down",
+        "observed": "note \"Example clinical content block. It is fixed & served direct from the readings service.\"; no note with the service down",
+        "status": "pass"
+      }
+    },
+    {
+      "id": "T-R3-AC1",
+      "kind": "requirement",
+      "requirementId": "R3",
+      "criterionId": "R3-AC1",
+      "title": "I see no reading and no message, and the screen tells me the reading is unavailable",
+      "status": "pass",
+      "expected": "no reading, no message, unavailable: \"...unavailable...\" (state unavailable)",
+      "observed": "no reading, no message, unavailable: \"Reading unavailable\" (state unavailable)",
+      "message": "With the service down, no reading or message was shown and the screen said the reading is unavailable. A run-time variation was also checked and passed.",
+      "durationMs": 187,
+      "snapshot": "snapshots/T-R3-AC1.png",
+      "captures": [
+        {
+          "snapshot": "snapshots/T-R3-AC1.png",
+          "state": "unavailable"
+        }
+      ],
+      "variation": {
+        "example": {
+          "service": "fails with 503",
+          "holding": {
+            "systolic": 168,
+            "diastolic": 88,
+            "message": "Run-time message 794: window breathe window water sit & 6 minutes."
+          }
+        },
+        "expected": "no reading, no message, unavailable: \"...unavailable...\" (state unavailable)",
+        "observed": "no reading, no message, unavailable: \"Reading unavailable\" (state unavailable)",
+        "status": "pass"
+      }
+    },
+    {
+      "id": "DOD-DS",
+      "kind": "dod",
+      "requirementId": null,
+      "criterionId": null,
+      "title": "Design system only",
+      "status": "pass",
+      "expected": "0 problems",
+      "observed": "0 problems in 3 files and 3 states",
+      "message": "Only design system classes, stylesheets, colours and font, and no styling from script.",
+      "durationMs": 100,
+      "details": {
+        "found": [],
+        "scanned": [
+          "flow/index.html",
+          "flow/main.js",
+          "flow/screen.js"
+        ]
+      }
+    },
+    {
+      "id": "DOD-API",
+      "kind": "dod",
+      "requirementId": null,
+      "criterionId": null,
+      "title": "Platform API only",
+      "status": "pass",
+      "expected": "1 call to GET /v1/readings/latest per mount, nothing else",
+      "observed": "1 call per mount in 3 states; 3 files scanned, no other network use",
+      "message": "The screen talks only to the platform client, once, on a path in the contract.",
+      "durationMs": 524,
+      "details": {
+        "found": [],
+        "scanned": [
+          "flow/index.html",
+          "flow/main.js",
+          "flow/screen.js"
+        ]
+      }
+    },
+    {
+      "id": "DOD-A11Y",
+      "kind": "dod",
+      "requirementId": null,
+      "criterionId": null,
+      "title": "Accessibility, automated part",
+      "status": "pass",
+      "expected": "0 violations",
+      "observed": "0 violations in 3 states",
+      "message": "axe-core found no violations for wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa. Automated checks cover only part of WCAG; a person checks the rest.",
+      "durationMs": 153,
+      "details": {
+        "found": [],
+        "tags": [
+          "wcag2a",
+          "wcag2aa",
+          "wcag21a",
+          "wcag21aa",
+          "wcag22aa"
+        ]
+      }
+    }
+  ],
+  "repoHead": "6b1d6e2",
+  "flowCommit": "6b1d6e2",
+  "gitNote": null,
+  "hashes": {
+    "spec": "196db68ace042361e55a33c8768ceaa713d6d729ecb74c86b435706548bfbf24",
+    "tests": "6623cec8c2b94fb544735b78b71ba20123fe26353c81a8e9a2b3299a347a8220",
+    "screen": "6527188aaa0e2c185fcc0ce6b488e84454522101ca4ef5d201e04daf83e857f1",
+    "service": "32a7679b0effe7f2616bffc8f0cf1825141ea637bb97eae16bdcf70a8764e70f",
+    "platform": "b10e10e0391f2f7479cdf0d0d463dcf76034e8abc40fcb2ed8a9b4973198b634"
+  },
+  "flowPath": "flow/index.html",
+  "specVersion": "0.3.0",
+  "browser": "Chrome 159.0.8154.112"
+}

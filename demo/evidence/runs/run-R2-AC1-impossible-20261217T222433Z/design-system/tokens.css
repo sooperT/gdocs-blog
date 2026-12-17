@@ -1,0 +1,43 @@
+/* Design system tokens for the health screens. Owner: see OWNERS.md.
+   Every colour pair used by components.css meets WCAG 2.2 AA contrast (4.5:1 text, 3:1 non-text). */
+.ds-root {
+  --ds-color-ink: #1b2430;
+  --ds-color-ink-muted: #4a5565;
+  --ds-color-surface: #ffffff;
+  --ds-color-surface-sunken: #f3f5f8;
+  --ds-color-border: #6b7686;
+  --ds-color-primary: #1f5fa8;
+  --ds-color-on-primary: #ffffff;
+  --ds-color-info-surface: #eaf2fb;
+  --ds-color-success: #1c6b3c;
+  --ds-color-success-surface: #e8f5ec;
+  --ds-color-caution: #7a4a00;
+  --ds-color-caution-surface: #fff4dc;
+  --ds-color-urgent: #b3261e;
+  --ds-color-on-urgent: #ffffff;
+  --ds-color-urgent-surface: #fdecea;
+  --ds-color-focus: #1b2430;
+
+  --ds-font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --ds-font-size-s: 0.875rem;
+  --ds-font-size-m: 1rem;
+  --ds-font-size-l: 1.25rem;
+  --ds-font-size-xl: 1.5rem;
+  --ds-font-size-xxl: 2.25rem;
+  --ds-line-height: 1.5;
+  --ds-line-height-tight: 1.2;
+  --ds-font-weight-regular: 400;
+  --ds-font-weight-bold: 700;
+
+  --ds-space-1: 0.25rem;
+  --ds-space-2: 0.5rem;
+  --ds-space-3: 0.75rem;
+  --ds-space-4: 1rem;
+  --ds-space-5: 1.5rem;
+  --ds-space-6: 2rem;
+
+  --ds-radius: 8px;
+  --ds-border-width: 2px;
+  --ds-target-min: 44px;
+  --ds-measure: 26rem;
+}

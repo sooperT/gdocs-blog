@@ -1,0 +1,99 @@
+{
+ "startedAt": "2026-12-18T09:30:00Z",
+ "finishedAt": "2026-12-18T09:31:04.820000Z",
+ "results": [
+  {
+   "id": "T-R1-AC1",
+   "kind": "requirement",
+   "requirementId": "R1",
+   "criterionId": "R1-AC1",
+   "title": "the screen shows systolic/diastolic, the unit, and the time it was taken as 24-hour HH:MM in the viewer's time zone",
+   "status": "pass",
+   "expected": "128/82 mmHg, 09:14",
+   "observed": "128/82 mmHg, 09:14",
+   "message": "Stub result.",
+   "durationMs": 300,
+   "snapshot": "snapshots/T-R1-AC1.png"
+  },
+  {
+   "id": "T-R2-AC1",
+   "kind": "requirement",
+   "requirementId": "R2",
+   "criterionId": "R2-AC1",
+   "title": "the message on screen matches it exactly, character for character",
+   "status": "pass",
+   "expected": "Take your next reading at your usual time.",
+   "observed": "Take your next reading at your usual time.",
+   "message": "Stub result.",
+   "durationMs": 300,
+   "snapshot": "snapshots/T-R2-AC1.png"
+  },
+  {
+   "id": "T-R2-AC2",
+   "kind": "requirement",
+   "requirementId": "R2",
+   "criterionId": "R2-AC2",
+   "title": "the screen marks it as placeholder wording; when it is marked approved, no mark is shown",
+   "status": "pass",
+   "expected": "mark shown for placeholder; none for approved",
+   "observed": "mark shown for placeholder; none for approved",
+   "message": "Stub result.",
+   "durationMs": 300,
+   "snapshot": "snapshots/T-R2-AC2.png"
+  },
+  {
+   "id": "T-R3-AC1",
+   "kind": "requirement",
+   "requirementId": "R3",
+   "criterionId": "R3-AC1",
+   "title": "no reading and no message are shown, and the screen says the reading is unavailable",
+   "status": "pass",
+   "expected": "no reading, no message, \"unavailable\" shown",
+   "observed": "no reading, no message, \"unavailable\" shown",
+   "message": "Stub result.",
+   "durationMs": 300,
+   "snapshot": "snapshots/T-R3-AC1.png"
+  },
+  {
+   "id": "DOD-DS",
+   "kind": "dod",
+   "requirementId": null,
+   "criterionId": null,
+   "title": "Design system only",
+   "status": "pass",
+   "expected": "no violations",
+   "observed": "none found",
+   "message": "Stub result.",
+   "durationMs": 500
+  },
+  {
+   "id": "DOD-API",
+   "kind": "dod",
+   "requirementId": null,
+   "criterionId": null,
+   "title": "Platform API only",
+   "status": "pass",
+   "expected": "no violations",
+   "observed": "none found",
+   "message": "Stub result.",
+   "durationMs": 500
+  },
+  {
+   "id": "DOD-A11Y",
+   "kind": "dod",
+   "requirementId": null,
+   "criterionId": null,
+   "title": "Accessibility, automated part",
+   "status": "pass",
+   "expected": "no violations",
+   "observed": "none found",
+   "message": "Stub result.",
+   "durationMs": 500
+  }
+ ],
+ "repoHead": "stub000",
+ "flowCommit": "stub111",
+ "specVersion": "0.1.0",
+ "browser": "stub",
+ "stub": true
+}
