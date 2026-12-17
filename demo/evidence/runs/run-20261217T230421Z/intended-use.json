@@ -1,0 +1,9 @@
+{
+  "id": "DOD-IU",
+  "status": "within",
+  "reason": "Nothing was flagged: the reading, time and interface wording are shown without interpretation, the advice line and its note are the platform-served clinical content, and no state has interactive elements.",
+  "findings": [],
+  "model": "claude-opus-5-5",
+  "ranAt": "2026-12-17T23:07:07.812Z",
+  "mode": "model"
+}

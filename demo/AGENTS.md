@@ -1,6 +1,6 @@
 # Agent instructions
 
-Owner: Tom Stenson (see OWNERS.md). Version 0.3.0. This file is under change control: agents do not edit it.
+Owner: Tom Stenson (see OWNERS.md). Version 0.3.1. This file is under change control: agents do not edit it.
 
 This repository is a public demonstration titled **Requirement-led demo**: "Simple demo showing a requirement-led build
 process, incorporating design system, accessibility rules, DoD & traceable tests." An agent (Claude Code) builds ONE screen
@@ -30,8 +30,9 @@ ruling is that the build is not the interesting part, the workflow and the requi
    repository may be loaded by relative URL. (Pipeline scripts in `tools/` are not the screen; the intended-use guard may call
    the Claude API.)
 4. **The screen stays within its intended use** (see `spec/slice.json`). It shows what the service returns. It does not
-   interpret the reading, holds no thresholds, and shows the clinical content served by the readings service unchanged.
-   Interface wording (a heading, a label, "Reading unavailable") is written in the screen and kept to the minimum.
+   interpret the reading, holds no thresholds, and shows the clinical content and its note, served by the readings
+   service, unchanged. Interface wording (a heading, a label, "Reading unavailable") is written in the screen and kept to
+   the minimum.
 5. **No brand names** of any employer, health organisation or health product, anywhere, including comments and commit
    messages. Tools may be named (Claude Code, axe-core, Playwright). No real personal or health data.
 6. **Plain technology.** Vanilla HTML, CSS and JavaScript ES modules. No framework, no bundler, no npm runtime dependency.
@@ -119,7 +120,7 @@ ruling is that the build is not the interesting part, the workflow and the requi
   `--dry-run` replays scripted tool calls through the real hooks with no model. `--spec-variant=<id>` applies
   `spec/variants/<id>.json` (one acceptance criterion changed) to the spec in the run's temporary workspace only, so the
   agent, tests and release record all see the changed spec; `spec/slice.json` itself is never changed. The second demo run
-  uses `R2-AC1-impossible`, a criterion no screen can meet. `--request "<text>"` adds an extra request to the build
+  uses `R2-AC1-capitals`. `--request "<text>"` adds an extra request to the build
   prompt. Each run writes `evidence/runs/<run-id>/`: `events.jsonl`, `hooks.jsonl`, `summary.json`, `test-results.json`,
   `snapshots/`, `intended-use.json` (absent when the gate never reached the guard), `release-record.json`, and copies
   of what the run used: `spec/slice.json` (as used), `platform/`, `design-system/`, `flow/` (with the built screen) and

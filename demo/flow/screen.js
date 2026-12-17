@@ -39,9 +39,13 @@ export function mountScreen(rootElement, { client }) {
         'Taken at ',
         el('time', { 'data-role': 'taken-at', datetime: String(r.takenAt) }, clockTime(r.takenAt))),
       el('p', { class: 'ds-text', 'data-role': 'message' }, String(r.message)),
-      el('p', { class: 'ds-text ds-text--small ds-text--muted', 'data-role': 'content-note' },
-        'Example clinical content block. It is fixed & served direct from the readings service.'),
     ];
+    // The note about the clinical content is served by the readings service too; shown only when served.
+    if (typeof r.messageNote === 'string' && r.messageNote) {
+      const note = el('p', { class: 'ds-text ds-text--small ds-text--muted', 'data-role': 'content-note' });
+      note.textContent = r.messageNote;
+      content.push(note);
+    }
     status.replaceChildren(...content);
     screen.setAttribute('data-state', 'ready');
   }

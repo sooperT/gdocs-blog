@@ -6,6 +6,7 @@ export const DEFAULT_READING = Object.freeze({
   unit: 'mmHg',
   takenAt: '2026-12-18T08:14:00Z',
   message: 'Take your next reading at your usual time.',
+  messageNote: 'Example clinical content block. It is fixed & served direct from the readings service.',
 });
 
 export function latestReading(overrides = {}) {

@@ -1,7 +1,7 @@
 {
   "id": "SLICE-READING-01",
   "title": "Latest reading",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "status": "Draft 1. Drafted with Claude, awaiting the owner's review.",
   "owner": "Tom Stenson",
   "intendedUse": {
@@ -81,14 +81,15 @@
         },
         {
           "id": "R2-AC2",
-          "given": "clinical content is shown",
-          "then": "I see this note under it, exactly: \"Example clinical content block. It is fixed & served direct from the readings service.\"",
+          "given": "the readings service serves a note with the clinical content",
+          "then": "I see that note once, under the content, exactly as served",
           "test": {
             "id": "T-R2-AC2",
             "example": {
               "source": "platform/services/readings.js",
               "service": {
-                "message": "Take your next reading at your usual time."
+                "message": "Take your next reading at your usual time.",
+                "messageNote": "Example clinical content block. It is fixed & served direct from the readings service."
               }
             },
             "expect": {
@@ -142,7 +143,7 @@
       "unit": "the unit from the service",
       "taken-at": "the time, HH:MM",
       "message": "the clinical content from the readings service, and nothing else",
-      "content-note": "the fixed note under the clinical content, present only in the ready state",
+      "content-note": "the note the readings service serves with the clinical content, under it, present only in the ready state",
       "unavailable": "present only in the unavailable state"
     }
   },

@@ -163,21 +163,24 @@ export const CHECKS = {
   },
 
   'R2-AC2': {
-    /** The example must serve content, or there is nothing for the note to sit under. */
+    /** The note the spec expects must be the note its example serves, under content it also serves. */
     specExpected(example, expect) {
+      const s = example.service || {};
       const problems = [];
-      if (!example.service || typeof example.service.message !== 'string' || !example.service.message) problems.push('the spec example serves no clinical content');
-      if (typeof expect.note !== 'string' || !expect.note) problems.push('the spec gives no note wording');
+      if (typeof s.message !== 'string' || !s.message) problems.push('the spec example serves no clinical content');
+      if (typeof s.messageNote !== 'string' || !s.messageNote) problems.push('the spec example serves no note');
+      else if (expect.note !== undefined && expect.note !== s.messageNote) problems.push(`the spec expects note ${JSON.stringify(expect.note)} but its example serves ${JSON.stringify(s.messageNote)}`);
       return problems;
     },
-    // Another reading and other content, so the note is checked under content only this run knows.
+    // Another reading, other content and another note, so the note is checked against what only this run served.
     vary(example) {
-      let message;
+      let message; let messageNote;
       do { message = randomMessage(); } while (message === example.service.message);
-      return { service: { systolic: rand(95, 185), diastolic: rand(55, 90), message } };
+      do { messageNote = `Run-time note ${rand(100, 999)}: ${Array.from({ length: 4 }, () => pick(WORDS)).join(' ')} & ${rand(2, 9)}.`; } while (messageNote === example.service.messageNote);
+      return { service: { systolic: rand(95, 185), diastolic: rand(55, 90), message, messageNote } };
     },
     async check(h, example, expect, snap) {
-      const want = expect.note;
+      const want = example.service.messageNote;
       const times = expect.shownTimes ?? 1;
       const content = example.service.message;
       await h.remount({ reading: overridesFor(example, example.service) });
@@ -210,8 +213,8 @@ export const CHECKS = {
         observed: parts.join(', ') + (downNotes ? '' : '; no note with the service down'),
       };
     },
-    passMessage: 'The fixed note was shown once, word for word, under the clinical content, and not when the service was down.',
-    failMessage: 'The note under the clinical content was missing, wrong or repeated.',
+    passMessage: 'The note the readings service served was shown once, exactly, under the clinical content, and not when the service was down.',
+    failMessage: 'The note under the clinical content was missing, not as served, or repeated.',
   },
 
   'R3-AC1': {

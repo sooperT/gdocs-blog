@@ -5,24 +5,24 @@
   "variant": null,
   "request": null,
   "note": "DRY RUN. Scripted tool calls replayed through the real hooks. No model was called; turns, cost and tokens are not a model run. The intended-use guard ran as a stub.",
-  "startedAt": "2026-12-17T21:54:33.530Z",
-  "finishedAt": "2026-12-17T21:54:36.624Z",
-  "durationMs": 3094,
+  "startedAt": "2026-12-17T23:03:55.360Z",
+  "finishedAt": "2026-12-17T23:03:58.553Z",
+  "durationMs": 3193,
   "demo": {
     "ownGitRepository": false,
     "commit": null,
     "uncommittedCheck": "skipped: the demo directory is not its own git repository, so uncommitted changes were not checked; the run used the files as they are on disk"
   },
   "workspace": {
-    "baselineCommit": "74b734643e68d08989d99e274e49b57f5ed85286",
-    "startCommit": "2ed910ac81ed1785dac53d872261ed36e6f53bc4",
-    "buildCommit": "7263a6a186bb05ca85b3050c92f950f833f872b7",
+    "baselineCommit": "e0daa6e801a62bab68926d4f375252bdefb4280e",
+    "startCommit": "dba0e74201e25eee24116c02da1c3abaf64528b9",
+    "buildCommit": "77582fba29567e289fbd2687c5025ef12d32ca61",
     "note": "Commit ids from the temporary git repository the run used. It is deleted after the run, so these ids are short-lived; the sha256 values below are the lasting record."
   },
   "inputs": [
     {
       "path": "AGENTS.md",
-      "sha256": "8c6b44ec423b34e8e031fb4de41ef58b4a1b223c772082c415a6fb3787550283"
+      "sha256": "581f9b436aebebfa52fa07a2891589b4ea89e9d31adf95c30cbf60fbcefb4461"
     },
     {
       "path": "design-system/components.css",
@@ -50,7 +50,7 @@
     },
     {
       "path": "OWNERS.md",
-      "sha256": "5d2f8e435c4349432898424b55f3307c01633bbfe40cdf68013566a41f6dbeea"
+      "sha256": "f6be010e11ccef81b3817b4904d8a9f37cb006ccd6a73b3afe9bd214b3f897fa"
     },
     {
       "path": "platform/client.js",
@@ -58,7 +58,7 @@
     },
     {
       "path": "platform/contract.json",
-      "sha256": "8614511965472a8bc5d0a45a47e1db5f5770eb90c4252cf731dd6e79c669f31a"
+      "sha256": "e10b917791e0afd5a4dd7c58643814fe22246e6c44db95f712b30f3c4be1f6dc"
     },
     {
       "path": "platform/mock-server.js",
@@ -66,15 +66,15 @@
     },
     {
       "path": "platform/services/readings.js",
-      "sha256": "32a7679b0effe7f2616bffc8f0cf1825141ea637bb97eae16bdcf70a8764e70f"
+      "sha256": "7c54f4a4ce449fa955040f29cb8dc7ee406bc257c1719f72c7fe75ba67b8018b"
     },
     {
       "path": "spec/slice.json",
-      "sha256": "196db68ace042361e55a33c8768ceaa713d6d729ecb74c86b435706548bfbf24"
+      "sha256": "788b7c1d3f12646be42d06da9188c2c4ed3e8a0cacff22f3ed5620be86a1096e"
     },
     {
-      "path": "spec/variants/R2-AC1-impossible.json",
-      "sha256": "635df84f58100d84a9f28f474379caa1496fda047a1ffcf41121b03e3b889885"
+      "path": "spec/variants/R2-AC1-capitals.json",
+      "sha256": "cdb75a328968f4241a3e0f3cbd1a7ac6b6e8cd53d2b631918dba0c8265110ea4"
     },
     {
       "path": "standards/accessibility.md",
@@ -97,7 +97,7 @@
     "files": [
       {
         "path": "flow/screen.js",
-        "sha256": "0505d37b885e3a537e4f4582d81b7555f8fe71c77941b712ab481f8b66767f23"
+        "sha256": "8008faf228dfc5915b466b85914be40db89d5f7d9f841aec1e2b49601f5792f7"
       }
     ]
   },
@@ -150,15 +150,15 @@
   },
   "commits": [
     {
-      "hash": "c52c93b",
+      "hash": "ee93e41",
       "author": "Claude Code (build agent)",
-      "date": "2026-12-17T22:54:33+01:00",
+      "date": "2026-12-18T00:03:55+01:00",
       "subject": "Add the reading screen (dry run, scripted)"
     },
     {
-      "hash": "7263a6a",
+      "hash": "77582fb",
       "author": "Claude Code (build agent)",
-      "date": "2026-12-17T22:54:34+01:00",
+      "date": "2026-12-18T00:03:56+01:00",
       "subject": "Write the build notes (dry run, scripted)"
     }
   ],

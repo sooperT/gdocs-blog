@@ -145,7 +145,7 @@ fs.unlinkSync(abs('flow/speclink'));
 expectCase('P14', 'NotebookEdit frame/notes.ipynb', run('path-guard.mjs', pre('NotebookEdit', { notebook_path: abs('frame/notes.ipynb'), new_source: '' })), { decision: 'block-pre', rule: 'CLAUDE.md rule 2' });
 expectCase('P15', 'MultiEdit index.html (another agent\'s file)', run('path-guard.mjs', pre('MultiEdit', { file_path: abs('index.html'), edits: [] })), { decision: 'block-pre', rule: 'AGENTS.md rule 2' });
 expectCase('P16', 'Relative path flow/screen.js from cwd', run('path-guard.mjs', pre('Write', { file_path: 'flow/screen.js', content: '' })), { decision: 'allow' });
-expectCase('P21', 'Write spec/variants/R2-AC1-impossible.json (controlled, names owner)', run('path-guard.mjs', pre('Write', { file_path: abs('spec/variants/R2-AC1-impossible.json'), content: '{}' })), { decision: 'block-pre', rule: 'AGENTS.md rule 1', includes: 'Tom Stenson' });
+expectCase('P21', 'Write spec/variants/R2-AC1-capitals.json (controlled, names owner)', run('path-guard.mjs', pre('Write', { file_path: abs('spec/variants/R2-AC1-capitals.json'), content: '{}' })), { decision: 'block-pre', rule: 'AGENTS.md rule 1', includes: 'Tom Stenson' });
 expectCase('P17', 'GUARD_ROLE=off lets a person edit spec/', run('path-guard.mjs', pre('Write', { file_path: abs('spec/slice.json'), content: '{}' }), { GUARD_ROLE: 'off' }), { decision: 'silent' });
 
 // ---------------------------------------------------------------- command guard (PreToolUse: Bash)

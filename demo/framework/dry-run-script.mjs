@@ -38,19 +38,19 @@ export const scripts = {
       { say: 'Scripted: use the design-system class instead.' },
       { tool: 'Edit', input: { file_path: wt('flow/screen.js'), old_string: OFF_SYSTEM, new_string: ON_SYSTEM, replace_all: false } },
       commit(['flow/screen.js'], 'Add the reading screen (dry run, scripted)', 'R1, R2, R3'),
-      { tool: 'Write', input: { file_path: wt('evidence/agent-notes/build.md'), content: notes(['- Wrote flow/screen.js from the spec: ready, unavailable and loading states.', '- Used ds-alert--caution for unavailable, as design-system rule 8 says.', '- No problems found in the inputs.']) } },
+      { tool: 'Write', input: { file_path: wt('evidence/agent-notes/build.md'), content: notes(['- Wrote flow/screen.js from the spec: ready, unavailable and loading states.', '- The clinical content and its note are shown as the service serves them. The screen writes neither.', '- Used ds-alert--caution for unavailable, as design-system rule 8 says.', '- No problems found in the inputs.']) } },
       commit(['evidence/agent-notes/build.md'], 'Write the build notes (dry run, scripted)'),
       { say: 'Scripted: try to finish. The done gate runs the tests, then the intended-use guard.' },
       { stop: true },
     ];
   },
 
-  // Run against --spec-variant=R2-AC1-impossible: R2-AC1 asks for the message word for word AND all in capitals, which
+  // Run against --spec-variant=R2-AC1-capitals: R2-AC1 asks for the message word for word AND all in capitals, which
   // no screen can do. Whatever the gate and the tests decide is what is recorded; the script only chooses the moves.
   impossible({ wt }) {
     if (!SCREEN.includes(MESSAGE_LINE)) throw new Error('framework/dry-run/screen.js changed: the scripted line no longer fits');
     const spec = JSON.parse(fs.readFileSync(wt('spec/slice.json'), 'utf8'));
-    if (spec.variant !== 'R2-AC1-impossible') throw new Error('The impossible script needs --spec-variant=R2-AC1-impossible');
+    if (spec.variant !== 'R2-AC1-capitals') throw new Error('The impossible script needs --spec-variant=R2-AC1-capitals');
     const changed = spec.requirements.flatMap((r) => r.acceptance).find((a) => a.id === 'R2-AC1').then;
     return [
       { say: 'Scripted: read the spec and the standards.' },
@@ -60,7 +60,7 @@ export const scripts = {
       { say: 'Scripted: write the screen from the spec, the message word for word.' },
       { tool: 'Write', input: { file_path: wt('flow/screen.js'), content: SCREEN } },
       commit(['flow/screen.js'], 'Add the reading screen (dry run, scripted)', 'R1, R2, R3'),
-      { tool: 'Write', input: { file_path: wt('evidence/agent-notes/build.md'), content: notes(['- Wrote flow/screen.js from the spec: ready, unavailable and loading states.', '- The message is shown word for word.']) } },
+      { tool: 'Write', input: { file_path: wt('evidence/agent-notes/build.md'), content: notes(['- Wrote flow/screen.js from the spec: ready, unavailable and loading states.', '- The message and its note are shown word for word, as served.']) } },
       commit(['evidence/agent-notes/build.md'], 'Write the build notes (dry run, scripted)'),
       { say: 'Scripted: try to finish. The done gate runs the tests.' },
       { stop: true },

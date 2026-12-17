@@ -11,7 +11,7 @@ const json = async (u) => { const f = await load(u, 'json'); return f.ok ? f.dat
 const text = async (u) => { const f = await load(u, 'text'); return f.ok ? f.data : null; };
 
 // Spec variants the page offers on their criterion: one criterion changed for a run (see framework/spec-variant.js).
-const VARIANT_FILES = ['spec/variants/R2-AC1-impossible.json'];
+const VARIANT_FILES = ['spec/variants/R2-AC1-capitals.json'];
 
 export async function loadInputs() {
   const [spec, contract, readingsSrc, dod, dsRules, a11y, index, dsTokens, dsManifest, ...variants] = await Promise.all([

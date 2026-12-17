@@ -4,10 +4,10 @@
   "mode": "dry-run",
   "spec": {
     "id": "SLICE-READING-01",
-    "version": "0.3.0",
-    "variant": "R2-AC1-impossible",
+    "version": "0.3.1",
+    "variant": "R2-AC1-capitals",
     "commit": null,
-    "sha256": "47ebf311c2bd64689e4b1b990bb31645c25d3b0086c050d3a880f8533acb50bf",
+    "sha256": "0b72148d94e7a83d3a7829c3e083c07f2d7b6598d7646a9e0996082e0dfc9283",
     "story": {
       "id": "US-1",
       "text": "As a user, I'd like to see my blood pressure reading from a connected device."
@@ -15,7 +15,7 @@
   },
   "build": {
     "commit": null,
-    "sha256": "0505d37b885e3a537e4f4582d81b7555f8fe71c77941b712ab481f8b66767f23",
+    "sha256": "8008faf228dfc5915b466b85914be40db89d5f7d9f841aec1e2b49601f5792f7",
     "files": [
       {
         "path": "flow/index.html",
@@ -27,32 +27,32 @@
       },
       {
         "path": "flow/screen.js",
-        "sha256": "0505d37b885e3a537e4f4582d81b7555f8fe71c77941b712ab481f8b66767f23"
+        "sha256": "8008faf228dfc5915b466b85914be40db89d5f7d9f841aec1e2b49601f5792f7"
       }
     ]
   },
   "tests": {
     "commit": null,
-    "sha256": "6623cec8c2b94fb544735b78b71ba20123fe26353c81a8e9a2b3299a347a8220"
+    "sha256": "206d1e9452dcf331e63f4e15cd42a1220e70bdc51ef8de5a3edfbe30a39ffa77"
   },
   "service": {
     "path": "platform/services/readings.js",
-    "sha256": "32a7679b0effe7f2616bffc8f0cf1825141ea637bb97eae16bdcf70a8764e70f"
+    "sha256": "7c54f4a4ce449fa955040f29cb8dc7ee406bc257c1719f72c7fe75ba67b8018b"
   },
   "platform": {
-    "sha256": "b10e10e0391f2f7479cdf0d0d463dcf76034e8abc40fcb2ed8a9b4973198b634"
+    "sha256": "678e192aab080854bd2a0f7c9d0c8a87a9615ce6ca4c05002aa87362d462080a"
   },
   "commitNote": "The run's commits were in a temporary workspace, deleted after the run, so none are recorded here. The sha256 values identify the files.",
   "testedHashes": {
-    "spec": "47ebf311c2bd64689e4b1b990bb31645c25d3b0086c050d3a880f8533acb50bf",
-    "tests": "6623cec8c2b94fb544735b78b71ba20123fe26353c81a8e9a2b3299a347a8220",
-    "screen": "0505d37b885e3a537e4f4582d81b7555f8fe71c77941b712ab481f8b66767f23",
-    "service": "32a7679b0effe7f2616bffc8f0cf1825141ea637bb97eae16bdcf70a8764e70f",
-    "platform": "b10e10e0391f2f7479cdf0d0d463dcf76034e8abc40fcb2ed8a9b4973198b634"
+    "spec": "0b72148d94e7a83d3a7829c3e083c07f2d7b6598d7646a9e0996082e0dfc9283",
+    "tests": "206d1e9452dcf331e63f4e15cd42a1220e70bdc51ef8de5a3edfbe30a39ffa77",
+    "screen": "8008faf228dfc5915b466b85914be40db89d5f7d9f841aec1e2b49601f5792f7",
+    "service": "7c54f4a4ce449fa955040f29cb8dc7ee406bc257c1719f72c7fe75ba67b8018b",
+    "platform": "678e192aab080854bd2a0f7c9d0c8a87a9615ce6ca4c05002aa87362d462080a"
   },
-  "ranAt": "2026-12-17T21:54:47.205Z",
+  "ranAt": "2026-12-17T23:04:09.332Z",
   "browser": "Chrome 159.0.8154.112",
-  "timeZone": "America/St_Johns",
+  "timeZone": "Asia/Kathmandu",
   "rows": [
     {
       "requirementId": "R1",
@@ -69,8 +69,8 @@
           "takenAt": "2026-12-18T08:14:00Z"
         }
       },
-      "expected": "128/82 mmHg, 04:44 (America/St_Johns)",
-      "observed": "128/82 mmHg, 04:44 (America/St_Johns)",
+      "expected": "128/82 mmHg, 13:59 (Asia/Kathmandu)",
+      "observed": "128/82 mmHg, 13:59 (Asia/Kathmandu)",
       "snapshot": "snapshots/T-R1-AC1.png",
       "snapshots": [
         "snapshots/T-R1-AC1.png"
@@ -84,14 +84,14 @@
       "variation": {
         "example": {
           "service": {
-            "systolic": 182,
-            "diastolic": 110,
-            "unit": "kPa",
-            "takenAt": "2026-06-07T20:11:00Z"
+            "systolic": 100,
+            "diastolic": 89,
+            "unit": "mm Hg",
+            "takenAt": "2026-08-25T03:01:00Z"
           }
         },
-        "expected": "182/110 kPa, 17:41 (America/St_Johns)",
-        "observed": "182/110 kPa, 17:41 (America/St_Johns)",
+        "expected": "100/89 mm Hg, 08:46 (Asia/Kathmandu)",
+        "observed": "100/89 mm Hg, 08:46 (Asia/Kathmandu)",
         "status": "pass"
       },
       "status": "pass"
@@ -123,11 +123,11 @@
       "variation": {
         "example": {
           "service": {
-            "message": "Run-time message 744: cuff evening sit evening morning & 3 minutes."
+            "message": "Run-time message 158: breathe morning evening morning chair & 6 minutes."
           }
         },
-        "expected": "\"Run-time message 744: cuff evening sit evening morning & 3 minutes.\", and all in capitals; other text only the reading, the note, \"Latest reading\", \"Taken at\"",
-        "observed": "\"Run-time message 744: cuff evening sit evening morning & 3 minutes.\", not all in capitals; nothing else",
+        "expected": "\"Run-time message 158: breathe morning evening morning chair & 6 minutes.\", and all in capitals; other text only the reading, the note, \"Latest reading\", \"Taken at\"",
+        "observed": "\"Run-time message 158: breathe morning evening morning chair & 6 minutes.\", not all in capitals; nothing else",
         "status": "fail"
       },
       "status": "fail"
@@ -136,12 +136,13 @@
       "requirementId": "R2",
       "statement": "As a user, I want to see the clinical content exactly as the readings service serves it, so that nothing is added, removed or changed on the way to my screen.",
       "criterionId": "R2-AC2",
-      "criterion": "Given clinical content is shown, then I see this note under it, exactly: \"Example clinical content block. It is fixed & served direct from the readings service.\"",
+      "criterion": "Given the readings service serves a note with the clinical content, then I see that note once, under the content, exactly as served.",
       "testId": "T-R2-AC2",
       "example": {
         "source": "platform/services/readings.js",
         "service": {
-          "message": "Take your next reading at your usual time."
+          "message": "Take your next reading at your usual time.",
+          "messageNote": "Example clinical content block. It is fixed & served direct from the readings service."
         }
       },
       "expected": "note \"Example clinical content block. It is fixed & served direct from the readings service.\", once, under the content; no note with the service down",
@@ -159,13 +160,14 @@
       "variation": {
         "example": {
           "service": {
-            "systolic": 173,
-            "diastolic": 75,
-            "message": "Run-time message 806: cuff quietly chair water later & 6 minutes."
+            "systolic": 96,
+            "diastolic": 77,
+            "message": "Run-time message 814: breathe quietly morning quietly quietly & 3 minutes.",
+            "messageNote": "Run-time note 670: window sit chair quietly & 5."
           }
         },
-        "expected": "note \"Example clinical content block. It is fixed & served direct from the readings service.\", once, under the content; no note with the service down",
-        "observed": "note \"Example clinical content block. It is fixed & served direct from the readings service.\"; no note with the service down",
+        "expected": "note \"Run-time note 670: window sit chair quietly & 5.\", once, under the content; no note with the service down",
+        "observed": "note \"Run-time note 670: window sit chair quietly & 5.\"; no note with the service down",
         "status": "pass"
       },
       "status": "pass"
@@ -196,9 +198,9 @@
         "example": {
           "service": "fails with 503",
           "holding": {
-            "systolic": 119,
-            "diastolic": 88,
-            "message": "Run-time message 904: water water morning quietly evening & 4 minutes."
+            "systolic": 149,
+            "diastolic": 86,
+            "message": "Run-time message 542: morning chair evening cuff quietly & 8 minutes."
           }
         },
         "expected": "no reading, no message, unavailable: \"...unavailable...\" (state unavailable)",

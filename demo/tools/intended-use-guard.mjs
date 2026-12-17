@@ -36,7 +36,7 @@ Outside the intended use, for example:
 - anything that advises or diagnoses;
 - any control that collects, changes or sends something, such as a form field, a send or share button, or a link that submits data.
 
-Not outside: the clinical content served by the readings service, shown inside the message area, is given by the platform, not written by the screen. Showing it is not the screen interpreting anything. Interface wording such as a heading, a label, "Taken at", a loading line, "Reading unavailable" or a fixed note saying the content is an example block from the readings service is not interpretation either. A link or button that only opens information is not collecting or sending.
+Not outside: the clinical content served by the readings service, shown inside the message area, and the note the service serves with it, shown under it, are given by the platform, not written by the screen. Showing them is not the screen interpreting anything. Interface wording such as a heading, a label, "Taken at", a loading line or "Reading unavailable" is not interpretation either. A link or button that only opens information is not collecting or sending.
 
 You can only flag. If you find nothing, say within; that is not an approval of the screen, only that you flagged nothing.
 

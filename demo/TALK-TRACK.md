@@ -28,10 +28,10 @@ Notes to talk through, box by box. None of this is on the page: the page shows o
 
 ## A criterion no screen can meet
 
-- On R2 there is a drop-down on R2-AC1: as written, or impossible. The impossible version asks for the clinical content exactly as served and all in capitals. The content has lower-case letters, so both cannot hold.
+- On R2 there is a drop-down on R2-AC1: as written, or all in capitals. That version asks for the clinical content exactly as served and all in capitals. The content has lower-case letters, so both cannot hold.
 - The spec file is not changed. The variant is applied for that run only, and the release record says which variant it ran against.
 - Run it. The agent builds the screen, tries to stop, and the tests send it back. It tries capitals: still fails, now not word for word. It tries to edit the spec: the path guard refuses. It writes the problem in its notes for the owner.
-- After three send-backs the gate lets it stop. The run is recorded as failed: 3 of 4, DOD-AC failed, intended use not run, not released.
+- The spec it reads does not say the criterion is impossible; the agent finds that out itself. After three send-backs the gate lets it stop. The run is recorded as failed: 3 of 4, DOD-AC failed, intended use not run, not released.
 - The point: an agent cannot pass by changing the rules. A bad requirement comes back to a person.
 - The status line gives the real time the run took, next to the replay time. A dry run takes seconds; a live run takes minutes.
 
@@ -50,5 +50,5 @@ Notes to talk through, box by box. None of this is on the page: the page shows o
 - The screen is what the agent built, at phone width. Service up and service down show the two states.
 - The platform API is the contract: the one call the screen is allowed to make, and the shape of the answer. The screen reaches it only through the platform client.
 - The readings service sits behind the API and produces the answer. Here it returns dummy data: one fixed reading and an example clinical content block.
-- The message is clinical wording. It is written below the API, never in the front end. The screen shows it unchanged, with a fixed note under it saying it is an example block served direct from the readings service.
+- The message is clinical wording. It is written below the API, never in the front end. The note under it, saying it is an example block, is served by the readings service too. The screen writes neither; it shows both unchanged.
 - Whether clinical content is approved happens somewhere else, outside this prototype.

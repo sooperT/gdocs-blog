@@ -1,30 +1,30 @@
 {
   "runs": [
     {
-      "id": "run-R2-AC1-impossible-20261217T222433Z",
+      "id": "run-R2-AC1-capitals-20261217T230713Z",
       "mode": "live",
-      "variant": "R2-AC1-impossible",
+      "variant": "R2-AC1-capitals",
       "request": null,
-      "startedAt": "2026-12-17T22:24:33.681Z",
-      "finishedAt": "2026-12-17T22:28:15.728Z",
+      "startedAt": "2026-12-17T23:07:13.232Z",
+      "finishedAt": "2026-12-17T23:15:01.852Z",
       "outcome": "fail"
     },
     {
-      "id": "run-20261217T221848Z",
+      "id": "run-20261217T230421Z",
       "mode": "live",
       "variant": null,
       "request": null,
-      "startedAt": "2026-12-17T22:18:48.738Z",
-      "finishedAt": "2026-12-17T22:22:55.097Z",
+      "startedAt": "2026-12-17T23:04:21.996Z",
+      "finishedAt": "2026-12-17T23:07:12.984Z",
       "outcome": "pass"
     },
     {
       "id": "dry-run-impossible",
       "mode": "dry-run",
-      "variant": "R2-AC1-impossible",
+      "variant": "R2-AC1-capitals",
       "request": null,
-      "startedAt": "2026-12-17T21:54:36.802Z",
-      "finishedAt": "2026-12-17T21:54:47.412Z",
+      "startedAt": "2026-12-17T23:03:58.743Z",
+      "finishedAt": "2026-12-17T23:04:09.586Z",
       "outcome": "fail"
     },
     {
@@ -32,8 +32,8 @@
       "mode": "dry-run",
       "variant": null,
       "request": null,
-      "startedAt": "2026-12-17T21:54:33.530Z",
-      "finishedAt": "2026-12-17T21:54:36.624Z",
+      "startedAt": "2026-12-17T23:03:55.360Z",
+      "finishedAt": "2026-12-17T23:03:58.553Z",
       "outcome": "pass-stub-guard"
     }
   ]

@@ -39,7 +39,7 @@ Proof ids are cases in `npm run test:hooks`.
 
 - `npm run test:hooks`: the hook cases, about 6 seconds.
 - `npm run build:agent -- --dry-run`: scripted tool calls, no model, stub guard.
-- `npm run build:agent -- --dry-run --spec-variant=R2-AC1-impossible`: the second run. R2-AC1 is changed, for this run
+- `npm run build:agent -- --dry-run --spec-variant=R2-AC1-capitals`: the second run. R2-AC1 is changed, for this run
   only, to ask for the message word for word and all in capitals, which no screen can do. Script `impossible`.
 - `npm run build:agent -- --live`: needs `ANTHROPIC_API_KEY`. Add `--spec-variant=<id>` for a changed criterion, or
   `--request "<text>"` for a stakeholder request.

@@ -16,7 +16,8 @@
           "diastolic": "integer",
           "unit": "string, for example mmHg",
           "takenAt": "ISO 8601 string",
-          "message": "string. Clinical wording, written below the API."
+          "message": "string. Clinical wording, written below the API.",
+          "messageNote": "string. A note about the clinical content, written below the API, shown under it unchanged."
         },
         "503": { "error": "string" }
       }

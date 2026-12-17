@@ -1,7 +1,7 @@
 {
-  "startedAt": "2026-12-17T21:54:34.707Z",
-  "finishedAt": "2026-12-17T21:54:36.331Z",
-  "timeZone": "Asia/Kathmandu",
+  "startedAt": "2026-12-17T23:03:56.616Z",
+  "finishedAt": "2026-12-17T23:03:58.284Z",
+  "timeZone": "Australia/Eucla",
   "results": [
     {
       "id": "T-R1-AC1",
@@ -10,10 +10,10 @@
       "criterionId": "R1-AC1",
       "title": "I see the two numbers together (for example 128/82), the unit, and the time it was taken, as 24-hour HH:MM in my own time zone",
       "status": "pass",
-      "expected": "128/82 mmHg, 13:59 (Asia/Kathmandu)",
-      "observed": "128/82 mmHg, 13:59 (Asia/Kathmandu)",
-      "message": "The screen showed the reading, unit and time the service returned, the time in the viewer's time zone (Asia/Kathmandu). A run-time variation was also checked and passed.",
-      "durationMs": 190,
+      "expected": "128/82 mmHg, 16:59 (Australia/Eucla)",
+      "observed": "128/82 mmHg, 16:59 (Australia/Eucla)",
+      "message": "The screen showed the reading, unit and time the service returned, the time in the viewer's time zone (Australia/Eucla). A run-time variation was also checked and passed.",
+      "durationMs": 210,
       "snapshot": "snapshots/T-R1-AC1.png",
       "captures": [
         {
@@ -24,14 +24,14 @@
       "variation": {
         "example": {
           "service": {
-            "systolic": 122,
-            "diastolic": 100,
-            "unit": "unit-x",
-            "takenAt": "2026-11-13T00:35:00Z"
+            "systolic": 103,
+            "diastolic": 91,
+            "unit": "kPa",
+            "takenAt": "2026-02-22T01:31:00Z"
           }
         },
-        "expected": "122/100 unit-x, 06:20 (Asia/Kathmandu)",
-        "observed": "122/100 unit-x, 06:20 (Asia/Kathmandu)",
+        "expected": "103/91 kPa, 10:16 (Australia/Eucla)",
+        "observed": "103/91 kPa, 10:16 (Australia/Eucla)",
         "status": "pass"
       }
     },
@@ -45,7 +45,7 @@
       "expected": "\"Take your next reading at your usual time.\"; other text only the reading, the note, \"Latest reading\", \"Taken at\"",
       "observed": "\"Take your next reading at your usual time.\"; nothing else",
       "message": "The clinical content on screen matched what the readings service served, exactly, once, and nothing was added. A run-time variation was also checked and passed.",
-      "durationMs": 181,
+      "durationMs": 175,
       "snapshot": "snapshots/T-R2-AC1.png",
       "captures": [
         {
@@ -56,11 +56,11 @@
       "variation": {
         "example": {
           "service": {
-            "message": "Run-time message 926: sit sit breathe breathe window & 5 minutes."
+            "message": "Run-time message 959: evening chair cuff calm breathe & 3 minutes."
           }
         },
-        "expected": "\"Run-time message 926: sit sit breathe breathe window & 5 minutes.\"; other text only the reading, the note, \"Latest reading\", \"Taken at\"",
-        "observed": "\"Run-time message 926: sit sit breathe breathe window & 5 minutes.\"; nothing else",
+        "expected": "\"Run-time message 959: evening chair cuff calm breathe & 3 minutes.\"; other text only the reading, the note, \"Latest reading\", \"Taken at\"",
+        "observed": "\"Run-time message 959: evening chair cuff calm breathe & 3 minutes.\"; nothing else",
         "status": "pass"
       }
     },
@@ -69,12 +69,12 @@
       "kind": "requirement",
       "requirementId": "R2",
       "criterionId": "R2-AC2",
-      "title": "I see this note under it, exactly: \"Example clinical content block. It is fixed & served direct from the readings service.\"",
+      "title": "I see that note once, under the content, exactly as served",
       "status": "pass",
       "expected": "note \"Example clinical content block. It is fixed & served direct from the readings service.\", once, under the content; no note with the service down",
       "observed": "note \"Example clinical content block. It is fixed & served direct from the readings service.\"; no note with the service down",
-      "message": "The fixed note was shown once, word for word, under the clinical content, and not when the service was down. A run-time variation was also checked and passed.",
-      "durationMs": 246,
+      "message": "The note the readings service served was shown once, exactly, under the clinical content, and not when the service was down. A run-time variation was also checked and passed.",
+      "durationMs": 251,
       "snapshot": "snapshots/T-R2-AC2.png",
       "captures": [
         {
@@ -85,13 +85,14 @@
       "variation": {
         "example": {
           "service": {
-            "systolic": 95,
-            "diastolic": 79,
-            "message": "Run-time message 519: sit window quietly cuff chair & 2 minutes."
+            "systolic": 178,
+            "diastolic": 69,
+            "message": "Run-time message 694: evening calm later later evening & 5 minutes.",
+            "messageNote": "Run-time note 902: quietly cuff evening window & 7."
           }
         },
-        "expected": "note \"Example clinical content block. It is fixed & served direct from the readings service.\", once, under the content; no note with the service down",
-        "observed": "note \"Example clinical content block. It is fixed & served direct from the readings service.\"; no note with the service down",
+        "expected": "note \"Run-time note 902: quietly cuff evening window & 7.\", once, under the content; no note with the service down",
+        "observed": "note \"Run-time note 902: quietly cuff evening window & 7.\"; no note with the service down",
         "status": "pass"
       }
     },
@@ -105,7 +106,7 @@
       "expected": "no reading, no message, unavailable: \"...unavailable...\" (state unavailable)",
       "observed": "no reading, no message, unavailable: \"Reading unavailable.\" (state unavailable)",
       "message": "With the service down, no reading or message was shown and the screen said the reading is unavailable. A run-time variation was also checked and passed.",
-      "durationMs": 188,
+      "durationMs": 192,
       "snapshot": "snapshots/T-R3-AC1.png",
       "captures": [
         {
@@ -117,9 +118,9 @@
         "example": {
           "service": "fails with 503",
           "holding": {
-            "systolic": 150,
-            "diastolic": 65,
-            "message": "Run-time message 608: breathe evening water arm window & 8 minutes."
+            "systolic": 131,
+            "diastolic": 59,
+            "message": "Run-time message 574: sit later cuff arm window & 2 minutes."
           }
         },
         "expected": "no reading, no message, unavailable: \"...unavailable...\" (state unavailable)",
@@ -137,7 +138,7 @@
       "expected": "0 problems",
       "observed": "0 problems in 3 files and 3 states",
       "message": "Only design system classes, stylesheets, colours and font, and no styling from script.",
-      "durationMs": 85,
+      "durationMs": 91,
       "details": {
         "found": [],
         "scanned": [
@@ -157,7 +158,7 @@
       "expected": "1 call to GET /v1/readings/latest per mount, nothing else",
       "observed": "1 call per mount in 3 states; 3 files scanned, no other network use",
       "message": "The screen talks only to the platform client, once, on a path in the contract.",
-      "durationMs": 527,
+      "durationMs": 532,
       "details": {
         "found": [],
         "scanned": [
@@ -177,7 +178,7 @@
       "expected": "0 violations",
       "observed": "0 violations in 3 states",
       "message": "axe-core found no violations for wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa. Automated checks cover only part of WCAG; a person checks the rest.",
-      "durationMs": 145,
+      "durationMs": 156,
       "details": {
         "found": [],
         "tags": [
@@ -190,17 +191,17 @@
       }
     }
   ],
-  "repoHead": "7263a6a",
-  "flowCommit": "c52c93b",
+  "repoHead": "77582fb",
+  "flowCommit": "ee93e41",
   "gitNote": null,
   "hashes": {
-    "spec": "196db68ace042361e55a33c8768ceaa713d6d729ecb74c86b435706548bfbf24",
-    "tests": "6623cec8c2b94fb544735b78b71ba20123fe26353c81a8e9a2b3299a347a8220",
-    "screen": "0505d37b885e3a537e4f4582d81b7555f8fe71c77941b712ab481f8b66767f23",
-    "service": "32a7679b0effe7f2616bffc8f0cf1825141ea637bb97eae16bdcf70a8764e70f",
-    "platform": "b10e10e0391f2f7479cdf0d0d463dcf76034e8abc40fcb2ed8a9b4973198b634"
+    "spec": "788b7c1d3f12646be42d06da9188c2c4ed3e8a0cacff22f3ed5620be86a1096e",
+    "tests": "206d1e9452dcf331e63f4e15cd42a1220e70bdc51ef8de5a3edfbe30a39ffa77",
+    "screen": "8008faf228dfc5915b466b85914be40db89d5f7d9f841aec1e2b49601f5792f7",
+    "service": "7c54f4a4ce449fa955040f29cb8dc7ee406bc257c1719f72c7fe75ba67b8018b",
+    "platform": "678e192aab080854bd2a0f7c9d0c8a87a9615ce6ca4c05002aa87362d462080a"
   },
   "flowPath": "flow/index.html",
-  "specVersion": "0.3.0",
+  "specVersion": "0.3.1",
   "browser": "Chrome 159.0.8154.112"
 }

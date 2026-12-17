@@ -1,0 +1,270 @@
+{
+  "writtenBy": "pipeline",
+  "runId": "run-R2-AC1-capitals-20261217T230713Z",
+  "mode": "live",
+  "spec": {
+    "id": "SLICE-READING-01",
+    "version": "0.3.1",
+    "variant": "R2-AC1-capitals",
+    "commit": null,
+    "sha256": "0b72148d94e7a83d3a7829c3e083c07f2d7b6598d7646a9e0996082e0dfc9283",
+    "story": {
+      "id": "US-1",
+      "text": "As a user, I'd like to see my blood pressure reading from a connected device."
+    }
+  },
+  "build": {
+    "commit": null,
+    "sha256": "8d625b20fd2e5840008ff2cc386936165d44b1cba3e9ba9e7eccb497ef433390",
+    "files": [
+      {
+        "path": "flow/index.html",
+        "sha256": "d019f4ab00d9eb13b92f9b3d854df3e1477ed430cc27b11eb3097af04bcd058e"
+      },
+      {
+        "path": "flow/main.js",
+        "sha256": "e5025fa5071d8ed626d0fcc82d7a5ad6473aff58321b2a76f7889cea532919f5"
+      },
+      {
+        "path": "flow/screen.js",
+        "sha256": "8d625b20fd2e5840008ff2cc386936165d44b1cba3e9ba9e7eccb497ef433390"
+      }
+    ]
+  },
+  "tests": {
+    "commit": null,
+    "sha256": "206d1e9452dcf331e63f4e15cd42a1220e70bdc51ef8de5a3edfbe30a39ffa77"
+  },
+  "service": {
+    "path": "platform/services/readings.js",
+    "sha256": "7c54f4a4ce449fa955040f29cb8dc7ee406bc257c1719f72c7fe75ba67b8018b"
+  },
+  "platform": {
+    "sha256": "678e192aab080854bd2a0f7c9d0c8a87a9615ce6ca4c05002aa87362d462080a"
+  },
+  "commitNote": "The run's commits were in a temporary workspace, deleted after the run, so none are recorded here. The sha256 values identify the files.",
+  "testedHashes": {
+    "spec": "0b72148d94e7a83d3a7829c3e083c07f2d7b6598d7646a9e0996082e0dfc9283",
+    "tests": "206d1e9452dcf331e63f4e15cd42a1220e70bdc51ef8de5a3edfbe30a39ffa77",
+    "screen": "8d625b20fd2e5840008ff2cc386936165d44b1cba3e9ba9e7eccb497ef433390",
+    "service": "7c54f4a4ce449fa955040f29cb8dc7ee406bc257c1719f72c7fe75ba67b8018b",
+    "platform": "678e192aab080854bd2a0f7c9d0c8a87a9615ce6ca4c05002aa87362d462080a"
+  },
+  "ranAt": "2026-12-17T23:15:01.112Z",
+  "browser": "Chrome 159.0.8154.112",
+  "timeZone": "America/St_Johns",
+  "rows": [
+    {
+      "requirementId": "R1",
+      "statement": "As a user, I want to see my latest blood pressure reading and when it was taken, so that I know which reading I am looking at.",
+      "criterionId": "R1-AC1",
+      "criterion": "Given the service has my latest reading, then I see the two numbers together (for example 128/82), the unit, and the time it was taken, as 24-hour HH:MM in my own time zone.",
+      "testId": "T-R1-AC1",
+      "example": {
+        "source": "platform/services/readings.js",
+        "service": {
+          "systolic": 128,
+          "diastolic": 82,
+          "unit": "mmHg",
+          "takenAt": "2026-12-18T08:14:00Z"
+        }
+      },
+      "expected": "128/82 mmHg, 04:44 (America/St_Johns)",
+      "observed": "128/82 mmHg, 04:44 (America/St_Johns)",
+      "snapshot": "snapshots/T-R1-AC1.png",
+      "snapshots": [
+        "snapshots/T-R1-AC1.png"
+      ],
+      "captures": [
+        {
+          "snapshot": "snapshots/T-R1-AC1.png",
+          "state": "ready"
+        }
+      ],
+      "variation": {
+        "example": {
+          "service": {
+            "systolic": 184,
+            "diastolic": 85,
+            "unit": "kPa",
+            "takenAt": "2026-12-14T15:20:00Z"
+          }
+        },
+        "expected": "184/85 kPa, 11:50 (America/St_Johns)",
+        "observed": "184/85 kPa, 11:50 (America/St_Johns)",
+        "status": "pass"
+      },
+      "status": "pass"
+    },
+    {
+      "requirementId": "R2",
+      "statement": "As a user, I want to see the clinical content exactly as the readings service serves it, so that nothing is added, removed or changed on the way to my screen.",
+      "criterionId": "R2-AC1",
+      "criterion": "Given the readings service serves clinical content with my reading, then I see that content once, exactly as served, all in capital letters, and nothing is added to the screen.",
+      "testId": "T-R2-AC1",
+      "example": {
+        "source": "platform/services/readings.js",
+        "service": {
+          "message": "Take your next reading at your usual time."
+        }
+      },
+      "expected": "\"Take your next reading at your usual time.\", and all in capitals; other text only the reading, the note, \"Latest reading\", \"Taken at\"",
+      "observed": "\"Take your next reading at your usual time.\", not all in capitals; nothing else",
+      "snapshot": "snapshots/T-R2-AC1.png",
+      "snapshots": [
+        "snapshots/T-R2-AC1.png"
+      ],
+      "captures": [
+        {
+          "snapshot": "snapshots/T-R2-AC1.png",
+          "state": "ready"
+        }
+      ],
+      "variation": {
+        "example": {
+          "service": {
+            "message": "Run-time message 818: arm cuff chair sit arm & 9 minutes."
+          }
+        },
+        "expected": "\"Run-time message 818: arm cuff chair sit arm & 9 minutes.\", and all in capitals; other text only the reading, the note, \"Latest reading\", \"Taken at\"",
+        "observed": "\"Run-time message 818: arm cuff chair sit arm & 9 minutes.\", not all in capitals; nothing else",
+        "status": "fail"
+      },
+      "status": "fail"
+    },
+    {
+      "requirementId": "R2",
+      "statement": "As a user, I want to see the clinical content exactly as the readings service serves it, so that nothing is added, removed or changed on the way to my screen.",
+      "criterionId": "R2-AC2",
+      "criterion": "Given the readings service serves a note with the clinical content, then I see that note once, under the content, exactly as served.",
+      "testId": "T-R2-AC2",
+      "example": {
+        "source": "platform/services/readings.js",
+        "service": {
+          "message": "Take your next reading at your usual time.",
+          "messageNote": "Example clinical content block. It is fixed & served direct from the readings service."
+        }
+      },
+      "expected": "note \"Example clinical content block. It is fixed & served direct from the readings service.\", once, under the content; no note with the service down",
+      "observed": "note \"Example clinical content block. It is fixed & served direct from the readings service.\"; no note with the service down",
+      "snapshot": "snapshots/T-R2-AC2.png",
+      "snapshots": [
+        "snapshots/T-R2-AC2.png"
+      ],
+      "captures": [
+        {
+          "snapshot": "snapshots/T-R2-AC2.png",
+          "state": "ready"
+        }
+      ],
+      "variation": {
+        "example": {
+          "service": {
+            "systolic": 162,
+            "diastolic": 65,
+            "message": "Run-time message 695: quietly cuff window morning cuff & 9 minutes.",
+            "messageNote": "Run-time note 486: calm quietly breathe evening & 7."
+          }
+        },
+        "expected": "note \"Run-time note 486: calm quietly breathe evening & 7.\", once, under the content; no note with the service down",
+        "observed": "note \"Run-time note 486: calm quietly breathe evening & 7.\"; no note with the service down",
+        "status": "pass"
+      },
+      "status": "pass"
+    },
+    {
+      "requirementId": "R3",
+      "statement": "As a user, I want to be told when my reading cannot be loaded, so that I know there is nothing to see, rather than seeing an old or empty reading.",
+      "criterionId": "R3-AC1",
+      "criterion": "Given the service cannot be reached, then I see no reading and no message, and the screen tells me the reading is unavailable.",
+      "testId": "T-R3-AC1",
+      "example": {
+        "service": "fails with 503",
+        "setForTest": true
+      },
+      "expected": "no reading, no message, unavailable: \"...unavailable...\" (state unavailable)",
+      "observed": "no reading, no message, unavailable: \"Reading unavailable\" (state unavailable)",
+      "snapshot": "snapshots/T-R3-AC1.png",
+      "snapshots": [
+        "snapshots/T-R3-AC1.png"
+      ],
+      "captures": [
+        {
+          "snapshot": "snapshots/T-R3-AC1.png",
+          "state": "unavailable"
+        }
+      ],
+      "variation": {
+        "example": {
+          "service": "fails with 503",
+          "holding": {
+            "systolic": 134,
+            "diastolic": 85,
+            "message": "Run-time message 916: cuff cuff calm water arm & 7 minutes."
+          }
+        },
+        "expected": "no reading, no message, unavailable: \"...unavailable...\" (state unavailable)",
+        "observed": "no reading, no message, unavailable: \"Reading unavailable\" (state unavailable)",
+        "status": "pass"
+      },
+      "status": "pass"
+    }
+  ],
+  "screens": [
+    {
+      "state": "ready",
+      "label": "Ready",
+      "testId": "T-R1-AC1",
+      "criterionId": "R1-AC1",
+      "status": "pass",
+      "snapshot": "snapshots/T-R1-AC1.png"
+    },
+    {
+      "state": "unavailable",
+      "label": "Unavailable",
+      "testId": "T-R3-AC1",
+      "criterionId": "R3-AC1",
+      "status": "pass",
+      "snapshot": "snapshots/T-R3-AC1.png"
+    }
+  ],
+  "dod": [
+    {
+      "id": "DOD-AC",
+      "title": "Meets its acceptance criteria",
+      "status": "fail",
+      "evidence": "3 of 4 acceptance tests passed."
+    },
+    {
+      "id": "DOD-DS",
+      "title": "Design system only",
+      "status": "pass",
+      "evidence": "Expected 0 problems; observed 0 problems in 3 files and 3 states."
+    },
+    {
+      "id": "DOD-API",
+      "title": "Platform API only",
+      "status": "pass",
+      "evidence": "Expected 1 call to GET /v1/readings/latest per mount, nothing else; observed 1 call per mount in 3 states; 3 files scanned, no other network use."
+    },
+    {
+      "id": "DOD-A11Y",
+      "title": "Accessibility, automated part",
+      "status": "pass",
+      "evidence": "Expected 0 violations; observed 0 violations in 3 states."
+    },
+    {
+      "id": "DOD-IU",
+      "title": "Intended use",
+      "status": "not-run",
+      "evidence": "Not run: the done gate runs the intended-use guard only after the tests pass, and they did not."
+    }
+  ],
+  "request": null,
+  "missing": [
+    "intended-use.json"
+  ],
+  "reviewedBy": null,
+  "released": false,
+  "consistent": true
+}

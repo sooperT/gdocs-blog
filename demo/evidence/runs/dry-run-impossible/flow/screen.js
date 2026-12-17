@@ -13,6 +13,13 @@ function el(tag, attrs, ...children) {
   return node;
 }
 
+/** The note the readings service serves with the clinical content, set as text. */
+function note(text) {
+  const p = el('p', { class: 'ds-text ds-text--small ds-text--muted', 'data-role': 'content-note' });
+  p.textContent = text;
+  return p;
+}
+
 const pad = (n) => String(n).padStart(2, '0');
 
 function timeOf(iso) {
@@ -42,7 +49,7 @@ export function mountScreen(root, { client }) {
           el('span', { class: 'ds-readback__unit', 'data-role': 'unit' }, r.unit)),
         el('p', { class: 'ds-text ds-text--muted' }, 'Taken at ', el('span', { 'data-role': 'taken-at' }, timeOf(r.takenAt))),
         el('p', { class: 'ds-text', 'data-role': 'message' }, r.message),
-        el('p', { class: 'ds-text ds-text--small ds-text--muted', 'data-role': 'content-note' }, 'Example clinical content block. It is fixed & served direct from the readings service.'));
+        r.messageNote ? note(r.messageNote) : null);
     },
     () => {
       if (!alive) return;

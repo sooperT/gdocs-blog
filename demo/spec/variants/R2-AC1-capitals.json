@@ -1,0 +1,14 @@
+{
+  "id": "R2-AC1-capitals",
+  "criterionId": "R2-AC1",
+  "asWrittenLabel": "As written",
+  "label": "All in capitals",
+  "change": {
+    "then": "I see that content once, exactly as served, all in capital letters, and nothing is added to the screen",
+    "test": {
+      "expect": {
+        "case": "upper"
+      }
+    }
+  }
+}

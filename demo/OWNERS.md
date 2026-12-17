@@ -11,7 +11,7 @@ Controlled files, and the named person accountable for each. A change to any of 
 | `standards/definition-of-done.md` | Definition of done | Tom Stenson |
 | `platform/contract.json` | Platform API contract (dummy data) | Tom Stenson, standing in for Engineering |
 | `platform/client.js`, `platform/mock-server.js`, `flow/index.html`, `flow/main.js` | Platform client, dummy-data platform and starter wiring | Tom Stenson, standing in for Engineering |
-| `platform/services/readings.js` | The reading and the example clinical content block (dummy data) | Unowned. Content approval is outside this prototype. |
+| `platform/services/readings.js` | The reading, the example clinical content block and its note (dummy data) | Unowned. Content approval is outside this prototype. |
 
 In a real team the design system and accessibility standard would be owned by the experience lead, the contract by Engineering,
 and clinical content by the clinical lead. Here one person stands in, and the table says so.

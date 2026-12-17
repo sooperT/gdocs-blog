@@ -86,7 +86,9 @@ function redact(text) {
   if (typeof out !== 'string' || !out) return out;
   for (const [from, to] of PATH_SUBS) out = out.split(from).join(to);
   // Any other temporary workspace of a run (an earlier one named in a log line, say).
-  return out.replace(/(?:\/private)?\/var\/folders\/[^\s"'`)]*?\/T\/spec-build-[\w.-]+/g, '<workspace>');
+  out = out.replace(/(?:\/private)?\/var\/folders\/[^\s"'`)]*?\/T\/spec-build-[\w.-]+/g, '<workspace>');
+  // Any other mention of this machine's temporary folder, whole or cut short.
+  return out.replace(/(?:\/private)?\/var\/folders\/[\w./-]*/g, '<tmp>');
 }
 function addPathSubs(...pairs) {
   for (const [from, to] of pairs) if (from && from.length > 1 && !PATH_SUBS.some(([f]) => f === from)) PATH_SUBS.push([from, to]);
@@ -120,7 +122,7 @@ if (args['spec-variant'] !== undefined) {
   if (VARIANT.id !== VARIANT_ID) die(`Refusing to start: spec/variants/${VARIANT_ID}.json has id ${VARIANT.id}.`);
 }
 const SCRIPT = DRY ? String(args.script || (VARIANT ? 'impossible' : 'clean')) : null;
-if (SCRIPT === 'impossible' && VARIANT_ID !== 'R2-AC1-impossible') die('Refusing to start: the impossible dry-run script plays a run against --spec-variant=R2-AC1-impossible.');
+if (SCRIPT === 'impossible' && VARIANT_ID !== 'R2-AC1-capitals') die('Refusing to start: the impossible dry-run script plays a run against --spec-variant=R2-AC1-capitals.');
 const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\..*/, 'Z');
 const RUN_ID = String(args['run-id'] || (DRY ? `dry-run-${SCRIPT}` : `run-${VARIANT_ID ? `${VARIANT_ID}-` : ''}${stamp}`)).replace(/[^\w.-]/g, '-');
 const RUNS = path.join(ROOT, 'evidence', 'runs');
@@ -195,6 +197,15 @@ copyDemo(ROOT, WT);
 if (VARIANT) {
   const specFile = path.join(WT, 'spec', 'slice.json');
   fs.writeFileSync(specFile, JSON.stringify(applyVariant(JSON.parse(fs.readFileSync(specFile, 'utf8')), VARIANT), null, 2) + '\n');
+}
+// A live agent builds from the spec alone. Leave out of its workspace what it does not need and what would tell it
+// the answer: the scripted dry-run screen and script, the talk notes, the variant files, the page's sample data, and
+// this runner and its hook tests. The done gate needs none of them.
+if (LIVE) {
+  for (const rel of ['framework/dry-run', 'framework/dry-run-script.mjs', 'framework/README.md', 'spec/variants', 'frame/dev-stubs',
+    'TALK-TRACK.md', 'HANDOFF.md', 'tools/run-build.mjs', 'tools/test-hooks.mjs', 'evidence/agent-notes', 'evidence/build-log.md']) {
+    fs.rmSync(path.join(WT, rel), { recursive: true, force: true });
+  }
 }
 const BASELINE = initRepo(WT, `Baseline: copy of the demo directory for run ${RUN_ID}`);
 fs.rmSync(path.join(WT, 'flow', 'screen.js'), { force: true });
@@ -287,8 +298,9 @@ async function runLive() {
 }
 
 const toolNames = new Map();
+let sessionModel = null; // the model the Claude Code session reports in its init event
 function mapStream(m) {
-  if (m.type === 'system' && m.subtype === 'init') { emit('session', { session_id: m.session_id, model: m.model, tools: m.tools, permission_mode: m.permissionMode, cwd: m.cwd }); return null; }
+  if (m.type === 'system' && m.subtype === 'init') { if (m.model) sessionModel = String(m.model); emit('session', { session_id: m.session_id, model: m.model, tools: m.tools, permission_mode: m.permissionMode, cwd: m.cwd }); return null; }
   if (m.type === 'system' && /^hook_/.test(m.subtype || '')) { emit('hook_runtime', { subtype: m.subtype, hook_event: m.hook_event || m.hook_event_name, hook_name: m.hook_name, exit_code: m.exit_code, outcome: m.outcome, output: typeof m.output === 'string' ? m.output.slice(0, 1000) : m.output }); return null; }
   if (m.type === 'system') { emit('system', { subtype: m.subtype, raw: m }); return null; }
   if (m.type === 'assistant' && m.message) {
@@ -452,7 +464,7 @@ const summary = {
   },
   inputs: hashPaths(WT, CONTROLLED),
   build: { files: hashPaths(WT, ['flow/screen.js']) },
-  model: LIVE ? (args.model || 'CLI default') : null,
+  model: LIVE ? (sessionModel || args.model || null) : null,
   guard: { mode: iu.mode || null, model: iu.model || null, stub: GUARD_STUB },
   turns: result?.num_turns ?? null,
   costUsd: result?.total_cost_usd ?? null,

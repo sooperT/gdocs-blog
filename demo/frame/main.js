@@ -248,8 +248,9 @@ async function showRun(entry) {
   const dir = `${RUNS}/${entry.id}`;
   const data = await loadRun(dir, S.inputs);
   const f = await load(`${dir}/events.jsonl`, 'text');
-  const events = f.ok ? normaliseAll(f.data.split('\n').filter((l) => l.trim()).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean)) : [];
-  S.shown = { entry, data, events, truth: truthFor(entry, data) };
+  const raw = f.ok ? f.data.split('\n').filter((l) => l.trim()).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean) : [];
+  const events = normaliseAll(raw);
+  S.shown = { entry, data, events, truth: truthFor(entry, data, modelOf(data, raw)) };
   return S.shown;
 }
 
@@ -259,9 +260,18 @@ function guardStub(data) {
   return !!((g && g.mode === 'stub') || (data && data.summary && data.summary.guard && data.summary.guard.stub));
 }
 
-function truthFor(entry, data) {
+/** The model a live run's Claude Code session reported: from its summary, else from the session event in its log. */
+function modelOf(data, raw) {
+  const m = data && data.summary && data.summary.model;
+  if (m && m !== 'CLI default') return String(m);
+  const ev = raw.find((e) => e && e.type === 'session' && e.model);
+  return ev ? String(ev.model) : null;
+}
+
+function truthFor(entry, data, model) {
   if (STUBS) return 'Stub';
-  const parts = [entry && entry.mode === 'live' ? 'Replay of a recorded run' : 'Dry run: scripted, no model'];
+  const live = entry && entry.mode === 'live';
+  const parts = [live ? `Replay of a recorded run${model ? `, ${model}` : ''}` : 'Dry run: scripted, no model'];
   if (guardStub(data)) parts.push('guard stub');
   return parts.join(', ');
 }
