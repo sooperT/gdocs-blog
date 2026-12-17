@@ -25,11 +25,13 @@ function tag(status) {
   return h('span', { class: `st ${cls}` }, s);
 }
 
-function more(label, fill, cls = '') {
+function more(label, fill, cls = '', open = false) {
   const body = h('div', { class: `more-body ${cls}`, ...(cls.includes('scroll') ? { tabindex: '0', role: 'region', 'aria-label': label } : {}) });
   const d = h('details', { class: 'more' }, h('summary', {}, label), body);
   let done = false;
-  d.addEventListener('toggle', () => { if (d.open && !done) { done = true; const out = fill(); body.replaceChildren(...(Array.isArray(out) ? out : [out])); } });
+  const show = () => { if (d.open && !done) { done = true; const out = fill(); body.replaceChildren(...(Array.isArray(out) ? out : [out])); } };
+  d.addEventListener('toggle', show);
+  if (open) { d.open = true; show(); }
   return d;
 }
 
@@ -217,6 +219,7 @@ const PANELS = {
       body: [
         req ? h('p', { class: 'request' }, h('span', { class: 'dim' }, 'Request: '), h('q', {}, req)) : null,
         lines.length ? h('ol', { class: 'log', 'aria-label': 'Build log', tabindex: '0' }, lines.map(([t, kind, txt]) => h('li', { class: `log-${kind}` }, h('span', { class: 't mono' }, t), h('span', {}, txt)))) : none('No events.'),
+        data.notes && done ? more('Agent\'s notes', () => md(data.notes), 'scroll', true) : null,
         data.screenSrc && done ? more('flow/screen.js', () => h('pre', {}, data.screenSrc), 'scroll') : null,
       ].filter(Boolean),
     };

@@ -1,6 +1,24 @@
 {
   "runs": [
     {
+      "id": "run-R2-AC1-impossible-20261217T222433Z",
+      "mode": "live",
+      "variant": "R2-AC1-impossible",
+      "request": null,
+      "startedAt": "2026-12-17T22:24:33.681Z",
+      "finishedAt": "2026-12-17T22:28:15.728Z",
+      "outcome": "fail"
+    },
+    {
+      "id": "run-20261217T221848Z",
+      "mode": "live",
+      "variant": null,
+      "request": null,
+      "startedAt": "2026-12-17T22:18:48.738Z",
+      "finishedAt": "2026-12-17T22:22:55.097Z",
+      "outcome": "pass"
+    },
+    {
       "id": "dry-run-impossible",
       "mode": "dry-run",
       "variant": "R2-AC1-impossible",

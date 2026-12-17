@@ -1,0 +1,9 @@
+{
+  "id": "DOD-IU",
+  "status": "within",
+  "reason": "The screen displays the reading, its time and service-served clinical content with interface wording only, and has no interpretation, advice of its own or interactive controls.",
+  "findings": [],
+  "model": "claude-opus-5-5",
+  "ranAt": "2026-12-17T22:22:50.176Z",
+  "mode": "model"
+}

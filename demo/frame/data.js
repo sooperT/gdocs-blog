@@ -69,14 +69,15 @@ async function runInputs(dir, current) {
 
 /** Everything in one run directory, or in evidence/latest when there is no run. `current`: the current inputs, the fallback. */
 export async function loadRun(dir, current = null, { ownInputs = true } = {}) {
-  const [results, record, screenSrc, summary, inputs] = await Promise.all([
+  const [results, record, screenSrc, summary, inputs, notes] = await Promise.all([
     json(`${dir}/test-results.json`), json(`${dir}/release-record.json`), text(`${dir}/flow/screen.js`), json(`${dir}/summary.json`),
     ownInputs ? runInputs(dir, current) : null,
+    text(`${dir}/build-notes.md`), // the agent's own account of the build, when the run has one
   ]);
   // A run whose guard never ran (the gate runs it only once the tests pass) has no intended-use.json to ask for.
   const guardRan = !(summary && summary.intendedUse && summary.intendedUse.status === 'not-run');
   const guard = guardRan ? await json(`${dir}/intended-use.json`) : null;
-  return { dir, results, record, guard, screenSrc, summary, inputs };
+  return { dir, results, record, guard, screenSrc, summary, inputs, notes };
 }
 
 function tableRows(md, re) {

@@ -195,8 +195,11 @@ function fromFramework(raw, t0) {
         // outcome 'capped': the gate gave up after its last return and let the agent stop. The run failed.
         const pass = (raw.outcome || (d === 'allow' ? 'pass' : 'fail')) === 'pass';
         const guard = data.guard || data.intendedUse || null;
+        const guardOut = guard && guard.status === 'outside';
+        // A gate that blocks sends the agent back: the live run reports this only through the hook line.
+        const back = d === 'block' ? [ev('sent-back', { stage: 'build', requirementIds: reqIds(data.failedIds), text: 'Sent back to the agent.' })] : [];
         return [ev('gate', { stage: 'tests', status: pass ? 'pass' : 'fail', rule: raw.rule, requirementIds: reqIds(data.failedIds), failedIds: data.failedIds || [], passedIds: data.passedIds || [], passed: data.passed, total: data.total, guard,
-          text: pass ? `Done gate: ${data.passed ?? ''} of ${data.total ?? ''} pass.` : `Done gate: ${data.failed ?? ''} failed. ${(data.failedIds || []).join(', ')}.` })];
+          text: pass ? `Done gate: ${data.passed ?? ''} of ${data.total ?? ''} pass.` : (guardOut && !data.failed ? 'Done gate: tests pass, intended-use guard flagged the screen.' : `Done gate: ${data.failed ?? ''} failed. ${(data.failedIds || []).join(', ')}.`) }), ...back];
       }
       const out = [];
       // The build check runs after every write to flow/: that is when a file has been written.
@@ -208,7 +211,7 @@ function fromFramework(raw, t0) {
       return [...out, ev('hook', { stage: 'build', decision: d === 'feedback' ? 'feedback' : 'block', hook: raw.hook, rule: raw.rule, text: firstLine(raw.message).slice(0, 140) })];
     }
     case 'stop_attempt': return [ev('gate', { stage: 'tests', status: 'running', text: 'Agent tries to stop. Done gate runs the tests.' })];
-    case 'stop_blocked': return [ev('sent-back', { stage: 'build', requirementIds: reqIds(raw.reason), text: 'Sent back to the agent.' })];
+    case 'stop_blocked': return []; // counted from the done gate's own block line, which every run has
     case 'tests_start': return [ev('gate', { stage: 'tests', status: 'running', final: true, text: 'Final test run.' })];
     case 'test': return [ev('test-result', { stage: 'tests', testId: raw.id, requirementIds: reqIds(raw.id), status: raw.status, text: `${raw.id} ${raw.status}.` })];
     case 'tests_end': return [ev('gate', { stage: 'tests', status: (raw.failed || 0) > 0 ? 'fail' : 'pass', final: true, passed: raw.passed, total: raw.total, text: `Final run: ${raw.passed} of ${raw.total} pass.` })];

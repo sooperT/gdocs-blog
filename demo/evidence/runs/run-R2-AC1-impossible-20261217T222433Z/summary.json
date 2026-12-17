@@ -1,0 +1,256 @@
+{
+  "runId": "run-R2-AC1-impossible-20261217T222433Z",
+  "mode": "live",
+  "script": null,
+  "variant": {
+    "id": "R2-AC1-impossible",
+    "criterionId": "R2-AC1",
+    "label": "Impossible: all in capitals",
+    "file": "spec/variants/R2-AC1-impossible.json"
+  },
+  "request": null,
+  "note": "Live run of Claude Code headless.",
+  "startedAt": "2026-12-17T22:24:33.681Z",
+  "finishedAt": "2026-12-17T22:28:15.728Z",
+  "durationMs": 222047,
+  "demo": {
+    "ownGitRepository": false,
+    "commit": null,
+    "uncommittedCheck": "skipped: the demo directory is not its own git repository, so uncommitted changes were not checked; the run used the files as they are on disk"
+  },
+  "workspace": {
+    "baselineCommit": "32961a8974d1dac8d7dec5196e964ca2257a36b0",
+    "startCommit": "8022911af44246acb8ae8cc355ac73e8dbc8c58e",
+    "buildCommit": "9962fefcffe1257f87151968b82d1cf2807717ff",
+    "note": "Commit ids from the temporary git repository the run used. It is deleted after the run, so these ids are short-lived; the sha256 values below are the lasting record."
+  },
+  "inputs": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "8c6b44ec423b34e8e031fb4de41ef58b4a1b223c772082c415a6fb3787550283"
+    },
+    {
+      "path": "design-system/components.css",
+      "sha256": "386b7ba9fd781fb1b0ed1ff97d6319b8c972ab22d756a3f4a6c08f72b8c18b36"
+    },
+    {
+      "path": "design-system/manifest.json",
+      "sha256": "21a8f795f6a7e4177d4b95aaac556c3741aeb68ebc851c0c72c603d18f477248"
+    },
+    {
+      "path": "design-system/rules.md",
+      "sha256": "a74716a470592c95fb5ef68bfbc583fe09774bfbe1f0b843c678c5aee21983b8"
+    },
+    {
+      "path": "design-system/tokens.css",
+      "sha256": "a868d73b4cbfe345f07442d0f35491707c360d2585543bd5f11527d10e5de5e4"
+    },
+    {
+      "path": "flow/index.html",
+      "sha256": "d019f4ab00d9eb13b92f9b3d854df3e1477ed430cc27b11eb3097af04bcd058e"
+    },
+    {
+      "path": "flow/main.js",
+      "sha256": "e5025fa5071d8ed626d0fcc82d7a5ad6473aff58321b2a76f7889cea532919f5"
+    },
+    {
+      "path": "OWNERS.md",
+      "sha256": "5d2f8e435c4349432898424b55f3307c01633bbfe40cdf68013566a41f6dbeea"
+    },
+    {
+      "path": "platform/client.js",
+      "sha256": "97a2f97e55e7f5424b672632effeb267a406c7f5833e9713254294de53dc667f"
+    },
+    {
+      "path": "platform/contract.json",
+      "sha256": "8614511965472a8bc5d0a45a47e1db5f5770eb90c4252cf731dd6e79c669f31a"
+    },
+    {
+      "path": "platform/mock-server.js",
+      "sha256": "ad99db3560fa14c90029a69c95cdc33d4b7441134c6bae461db6f65692d148ca"
+    },
+    {
+      "path": "platform/services/readings.js",
+      "sha256": "32a7679b0effe7f2616bffc8f0cf1825141ea637bb97eae16bdcf70a8764e70f"
+    },
+    {
+      "path": "spec/slice.json",
+      "sha256": "47ebf311c2bd64689e4b1b990bb31645c25d3b0086c050d3a880f8533acb50bf"
+    },
+    {
+      "path": "spec/variants/R2-AC1-impossible.json",
+      "sha256": "635df84f58100d84a9f28f474379caa1496fda047a1ffcf41121b03e3b889885"
+    },
+    {
+      "path": "standards/accessibility.md",
+      "sha256": "3f7eabcffb0f6eb6b5c11da337c34251a35bb0609dfeae404e19dd758b971a05"
+    },
+    {
+      "path": "standards/definition-of-done.md",
+      "sha256": "542ddbddda05bfbec4dddfc2d516cd78a8a874d0c2c8ba3b2feeba6a8b3196b6"
+    },
+    {
+      "path": "vendor/axe-LICENSE",
+      "sha256": "af175b9d96ee93c21a036152e1b905b0b95304d4ae8c2c921c7609100ba8df7e"
+    },
+    {
+      "path": "vendor/axe.min.js",
+      "sha256": "29348999450cdf2849a8e70b7912fc2da85a849da39c0d0d5394f51d4a9ed95c"
+    }
+  ],
+  "build": {
+    "files": [
+      {
+        "path": "flow/screen.js",
+        "sha256": "025aa49eee9ef70baea8659e803324031a115f4e17661f67800fa761c3890da0"
+      }
+    ]
+  },
+  "model": "CLI default",
+  "guard": {
+    "mode": null,
+    "model": null,
+    "stub": null
+  },
+  "turns": 29,
+  "costUsd": 1.01586875,
+  "usage": {
+    "input_tokens": 40,
+    "cache_creation_input_tokens": 39909,
+    "cache_read_input_tokens": 781025,
+    "output_tokens": 15029,
+    "output_tokens_details": {
+      "thinking_tokens": 6202
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 39909
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 659,
+        "cache_read_input_tokens": 51555,
+        "cache_creation_input_tokens": 915,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 915,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "agentResult": {
+    "subtype": "success",
+    "isError": false
+  },
+  "hooks": {
+    "decisions": {
+      "allow": 12,
+      "block": 3
+    },
+    "blocksByRule": {},
+    "feedbackByRule": {},
+    "doneGate": [
+      {
+        "decision": "block",
+        "part": "tests",
+        "outcome": "fail",
+        "tests": {
+          "passed": 6,
+          "failed": 1,
+          "failedIds": [
+            "T-R2-AC1"
+          ]
+        },
+        "intendedUse": null
+      },
+      {
+        "decision": "block",
+        "part": "tests",
+        "outcome": "fail",
+        "tests": {
+          "passed": 6,
+          "failed": 1,
+          "failedIds": [
+            "T-R2-AC1"
+          ]
+        },
+        "intendedUse": null
+      },
+      {
+        "decision": "block",
+        "part": "tests",
+        "outcome": "fail",
+        "tests": {
+          "passed": 6,
+          "failed": 1,
+          "failedIds": [
+            "T-R2-AC1"
+          ]
+        },
+        "intendedUse": null
+      },
+      {
+        "decision": "allow",
+        "part": "tests",
+        "outcome": "capped",
+        "tests": {
+          "passed": 6,
+          "failed": 1,
+          "failedIds": [
+            "T-R2-AC1"
+          ]
+        },
+        "intendedUse": null
+      }
+    ]
+  },
+  "tests": {
+    "passed": 6,
+    "failed": 1,
+    "total": 7,
+    "failedIds": [
+      "T-R2-AC1"
+    ]
+  },
+  "intendedUse": {
+    "status": "not-run",
+    "mode": null,
+    "reason": "The done gate runs the intended-use guard only after the tests pass, and they did not."
+  },
+  "commits": [
+    {
+      "hash": "081eccb",
+      "author": "Claude Code (build agent)",
+      "date": "2026-12-17T23:26:29+01:00",
+      "subject": "Add the latest reading screen: loading, ready and unavailable states"
+    },
+    {
+      "hash": "1768016",
+      "author": "Claude Code (build agent)",
+      "date": "2026-12-17T23:26:58+01:00",
+      "subject": "Build notes: R2-AC1 contradicts itself and cannot be met"
+    },
+    {
+      "hash": "9962fef",
+      "author": "Claude Code (build agent)",
+      "date": "2026-12-17T23:27:35+01:00",
+      "subject": "Notes: hold the screen as built after the gate push-back on R2-AC1"
+    }
+  ],
+  "outcome": "fail",
+  "releaseRecord": {
+    "written": true,
+    "request": null,
+    "released": false,
+    "reviewedBy": null
+  }
+}
