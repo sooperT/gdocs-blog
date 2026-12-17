@@ -1,0 +1,22 @@
+{
+  "runs": [
+    {
+      "id": "dry-run-impossible",
+      "mode": "dry-run",
+      "variant": "R2-AC1-impossible",
+      "request": null,
+      "startedAt": "2026-12-17T21:54:36.802Z",
+      "finishedAt": "2026-12-17T21:54:47.412Z",
+      "outcome": "fail"
+    },
+    {
+      "id": "dry-run-clean",
+      "mode": "dry-run",
+      "variant": null,
+      "request": null,
+      "startedAt": "2026-12-17T21:54:33.530Z",
+      "finishedAt": "2026-12-17T21:54:36.624Z",
+      "outcome": "pass-stub-guard"
+    }
+  ]
+}

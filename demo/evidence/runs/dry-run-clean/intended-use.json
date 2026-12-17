@@ -1,0 +1,9 @@
+{
+  "id": "DOD-IU",
+  "status": "within",
+  "reason": "Stub verdict for a dry run: nothing flagged. No model was asked.",
+  "findings": [],
+  "model": null,
+  "ranAt": "2026-12-17T21:54:36.598Z",
+  "mode": "stub"
+}

@@ -1,0 +1,88 @@
+/* Design system components for the health screens. Owner: see OWNERS.md.
+   The build may use these classes and nothing else. See rules.md and manifest.json. */
+
+.ds-root {
+  font-family: var(--ds-font-family);
+  font-size: var(--ds-font-size-m);
+  line-height: var(--ds-line-height);
+  color: var(--ds-color-ink);
+  background-color: var(--ds-color-surface);
+  -webkit-text-size-adjust: 100%;
+}
+.ds-root *, .ds-root *::before, .ds-root *::after { box-sizing: border-box; }
+.ds-root :focus-visible {
+  outline: 3px solid var(--ds-color-focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--ds-color-surface);
+}
+/* Headings take programmatic focus on screen change; show it. */
+.ds-root [tabindex="-1"]:focus { outline: 3px solid var(--ds-color-focus); outline-offset: 2px; }
+
+/* Layout */
+.ds-screen { max-width: var(--ds-measure); margin: 0 auto; padding: var(--ds-space-4); }
+.ds-stack { display: flex; flex-direction: column; gap: var(--ds-space-4); }
+.ds-stack--tight { gap: var(--ds-space-2); }
+.ds-row { display: flex; gap: var(--ds-space-4); }
+.ds-row > * { flex: 1 1 0; min-width: 0; }
+.ds-divider { border: 0; border-top: 1px solid var(--ds-color-border); margin: 0; }
+
+/* Type */
+.ds-heading { font-size: var(--ds-font-size-xl); line-height: var(--ds-line-height-tight); font-weight: var(--ds-font-weight-bold); margin: 0; color: var(--ds-color-primary); padding-bottom: var(--ds-space-3); border-bottom: var(--ds-border-width) solid var(--ds-color-primary); }
+.ds-subheading { font-size: var(--ds-font-size-l); line-height: var(--ds-line-height-tight); font-weight: var(--ds-font-weight-bold); margin: 0; }
+.ds-text { margin: 0; }
+.ds-text--muted { color: var(--ds-color-ink-muted); }
+.ds-text--small { font-size: var(--ds-font-size-s); }
+.ds-text--strong { font-weight: var(--ds-font-weight-bold); }
+.ds-list { margin: 0; padding-left: var(--ds-space-5); }
+.ds-list > li + li { margin-top: var(--ds-space-2); }
+
+/* Button. Use on <button> or <a>. */
+.ds-button {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: var(--ds-target-min); min-width: var(--ds-target-min);
+  padding: var(--ds-space-3) var(--ds-space-5);
+  font: inherit; font-weight: var(--ds-font-weight-bold); text-decoration: none; text-align: center;
+  color: var(--ds-color-on-primary); background-color: var(--ds-color-primary);
+  border: var(--ds-border-width) solid var(--ds-color-primary); border-radius: var(--ds-radius);
+  cursor: pointer;
+}
+.ds-button--block { display: flex; width: 100%; }
+.ds-button--secondary { color: var(--ds-color-primary); background-color: var(--ds-color-surface); }
+.ds-button--urgent { color: var(--ds-color-on-urgent); background-color: var(--ds-color-urgent); border-color: var(--ds-color-urgent); font-size: var(--ds-font-size-l); }
+.ds-button[aria-disabled="true"], .ds-button:disabled { color: var(--ds-color-ink-muted); background-color: var(--ds-color-surface-sunken); border-color: var(--ds-color-border); cursor: default; }
+
+/* Text link with a full-size target. */
+.ds-link { display: inline-flex; align-items: center; min-height: var(--ds-target-min); min-width: var(--ds-target-min); padding: 0; font: inherit; color: var(--ds-color-primary); text-decoration: underline; background-color: transparent; border: 0; cursor: pointer; }
+
+/* Form field: wrapper > label, hint, input, error. */
+.ds-field { display: flex; flex-direction: column; gap: var(--ds-space-1); }
+.ds-field__label { font-weight: var(--ds-font-weight-bold); }
+.ds-field__hint { color: var(--ds-color-ink-muted); font-size: var(--ds-font-size-s); }
+.ds-field__input {
+  min-height: var(--ds-target-min); width: 100%; padding: var(--ds-space-2) var(--ds-space-3);
+  font: inherit; font-size: var(--ds-font-size-l); color: var(--ds-color-ink); background-color: var(--ds-color-surface);
+  border: var(--ds-border-width) solid var(--ds-color-border); border-radius: var(--ds-radius);
+}
+.ds-field__input[aria-invalid="true"] { border-color: var(--ds-color-urgent); }
+.ds-field__error { color: var(--ds-color-urgent); font-weight: var(--ds-font-weight-bold); }
+
+/* Alert. Pick one modifier. */
+.ds-alert { padding: var(--ds-space-4); border-radius: var(--ds-radius); border-left: 6px solid var(--ds-color-primary); background-color: var(--ds-color-info-surface); color: var(--ds-color-ink); font-weight: var(--ds-font-weight-bold); }
+.ds-alert--success { border-left-color: var(--ds-color-success); background-color: var(--ds-color-success-surface); }
+.ds-alert--caution { border-left-color: var(--ds-color-caution); background-color: var(--ds-color-caution-surface); }
+.ds-alert--urgent { border-left-color: var(--ds-color-urgent); background-color: var(--ds-color-urgent-surface); }
+
+/* Reading read-back. */
+.ds-readback { font-size: var(--ds-font-size-xxl); line-height: var(--ds-line-height-tight); font-weight: var(--ds-font-weight-bold); margin: 0; padding: var(--ds-space-4); border-radius: var(--ds-radius); color: var(--ds-color-primary); background-color: var(--ds-color-info-surface); }
+.ds-readback__unit { font-size: var(--ds-font-size-m); font-weight: var(--ds-font-weight-regular); color: var(--ds-color-ink-muted); }
+
+/* Tag, a short highlighted label. */
+.ds-tag { display: inline-block; padding: var(--ds-space-1) var(--ds-space-3); font-size: var(--ds-font-size-s); font-weight: var(--ds-font-weight-bold); color: var(--ds-color-caution); background-color: var(--ds-color-caution-surface); border: 1px solid var(--ds-color-caution); border-radius: var(--ds-radius); }
+
+/* Footer band. */
+.ds-footer { padding-top: var(--ds-space-4); border-top: 1px solid var(--ds-color-border); color: var(--ds-color-ink-muted); font-size: var(--ds-font-size-s); }
+
+/* Status line for busy states. */
+.ds-status { color: var(--ds-color-ink-muted); min-height: var(--ds-line-height); }
+
+.ds-visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

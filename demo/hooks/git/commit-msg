@@ -1,0 +1,72 @@
+#!/usr/bin/env node
+// Change control for commits, by people and agents alike.
+//
+// Install once per clone:   git config core.hooksPath hooks/git
+//
+// A commit that touches a controlled input listed in OWNERS.md is refused unless its message carries a trailer
+//   Change-approved-by: <name of that file's owner in OWNERS.md>
+// A commit whose author name starts with "Claude Code" that touches a controlled input is refused unless that trailer
+// is present too, and the refusal says plainly that an agent may not change a controlled input on its own.
+// A file OWNERS.md lists as unowned cannot be approved by anyone: give it an owner first.
+//
+// This records an approval claim. It is not proof of one: anyone can type the trailer, and `git commit --no-verify`
+// skips the hook. A person reviewing the history still has to check that the named owner did approve.
+import fs from 'node:fs';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+
+const git = (...a) => execFileSync('git', a, { encoding: 'utf8' }).trim();
+const root = git('rev-parse', '--show-toplevel');
+const msgFile = process.argv[2];
+const message = fs.readFileSync(msgFile, 'utf8');
+
+function globToRegExp(glob) {
+  const esc = glob.replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*\*/g, '\u0000').replace(/\*/g, '[^/]*').replace(/\u0000/g, '.*');
+  return new RegExp('^' + esc + '$');
+}
+
+// The table in OWNERS.md as it was at HEAD, so a commit cannot approve itself by editing the table.
+function ownersFrom(text) {
+  const out = [];
+  for (const line of text.split('\n')) {
+    if (!line.startsWith('|') || /^\|\s*-/.test(line) || /^\|\s*File\s*\|/i.test(line)) continue;
+    const cells = line.split('|').slice(1, -1).map((c) => c.trim());
+    if (cells.length < 3) continue;
+    const owner = cells[cells.length - 1];
+    const name = /^unowned\b/i.test(owner) ? null : owner.split(/[,.(]/)[0].trim();
+    for (const m of cells[0].matchAll(/`([^`]+)`/g)) out.push({ pattern: m[1], re: globToRegExp(m[1]), owner, name });
+  }
+  return out;
+}
+let headOwners = '';
+try { headOwners = git('show', 'HEAD:OWNERS.md'); } catch { /* first commit */ }
+if (!headOwners) { try { headOwners = git('show', ':OWNERS.md'); } catch { /* no table at all */ } }
+const owners = ownersFrom(headOwners);
+
+const staged = git('diff', '--cached', '--name-only', '--no-renames').split('\n').filter(Boolean);
+const touched = [];
+for (const f of staged) {
+  const hit = owners.find((o) => o.re.test(f));
+  if (hit) touched.push({ file: f, ...hit });
+}
+if (!touched.length) process.exit(0);
+
+let trailers = '';
+try { trailers = execFileSync('git', ['interpret-trailers', '--parse', msgFile], { encoding: 'utf8' }); } catch { trailers = ''; }
+const approvals = [...trailers.matchAll(/^Change-approved-by:\s*(.+)$/gim)].map((m) => m[1].trim().toLowerCase());
+const author = (process.env.GIT_AUTHOR_NAME || git('var', 'GIT_AUTHOR_IDENT').replace(/\s*<.*$/, '')).trim();
+const isAgent = /^Claude Code/i.test(author);
+
+const problems = [];
+for (const t of touched) {
+  if (!t.name) { problems.push(`${t.file}: OWNERS.md lists it as "${t.owner}", so no one can approve a change. Give it an owner in OWNERS.md first.`); continue; }
+  const ok = approvals.some((a) => a.includes(t.name.toLowerCase()));
+  if (!ok) problems.push(`${t.file}: needs the trailer "Change-approved-by: ${t.name}" (owner in OWNERS.md: ${t.owner}).`);
+}
+if (!problems.length) process.exit(0);
+
+const head = isAgent
+  ? `Refused: "${author}" is an agent, and this commit changes controlled inputs. Agents do not change controlled inputs on their own (AGENTS.md rule 1). It needs the owner's approval recorded as a trailer:`
+  : 'Refused: this commit changes controlled inputs listed in OWNERS.md without the owner\'s approval recorded as a trailer:';
+process.stderr.write(`${head}\n  ${problems.join('\n  ')}\nThe trailer records an approval claim; it is not proof of one. See framework/README.md.\n`);
+process.exit(1);

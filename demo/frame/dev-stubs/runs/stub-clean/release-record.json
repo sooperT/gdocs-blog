@@ -1,0 +1,100 @@
+{
+ "writtenBy": "pipeline",
+ "runId": "stub-clean",
+ "mode": "dry-run",
+ "spec": {
+  "id": "SLICE-READING-01",
+  "version": "0.1.0",
+  "commit": "stub222"
+ },
+ "build": {
+  "commit": "stub111",
+  "files": [
+   {
+    "path": "flow/screen.js",
+    "sha256": "7e1a4dc60bf406193cfb4da556e32e0660306d393be573b8966a75d2bccd38cb"
+   }
+  ]
+ },
+ "tests": {
+  "commit": "stub333"
+ },
+ "ranAt": "2026-12-18T09:00:37.690000Z",
+ "browser": "stub",
+ "rows": [
+  {
+   "requirementId": "R1",
+   "statement": "Shows the reading the service returns.",
+   "criterionId": "R1-AC1",
+   "criterion": "Given the service returns a reading with systolic, diastolic, unit and takenAt, then the screen shows systolic/diastolic, the unit, and the time it was taken as 24-hour HH:MM in the viewer's time zone.",
+   "testId": "T-R1-AC1",
+   "expected": "128/82 mmHg, 09:14",
+   "observed": "128/82 mmHg, 09:14",
+   "status": "pass",
+   "snapshot": "snapshots/T-R1-AC1.png"
+  },
+  {
+   "requirementId": "R2",
+   "statement": "Shows the service's message unchanged.",
+   "criterionId": "R2-AC1",
+   "criterion": "Given the service returns a message, then the message on screen matches it exactly, character for character.",
+   "testId": "T-R2-AC1",
+   "expected": "Take your next reading at your usual time.",
+   "observed": "Take your next reading at your usual time.",
+   "status": "pass",
+   "snapshot": "snapshots/T-R2-AC1.png"
+  },
+  {
+   "requirementId": "R2",
+   "statement": "Shows the service's message unchanged.",
+   "criterionId": "R2-AC2",
+   "criterion": "Given the service marks the message as placeholder, then the screen marks it as placeholder wording; when it is marked approved, no mark is shown.",
+   "testId": "T-R2-AC2",
+   "expected": "mark shown for placeholder; none for approved",
+   "observed": "mark shown for placeholder; none for approved",
+   "status": "pass",
+   "snapshot": "snapshots/T-R2-AC2.png"
+  },
+  {
+   "requirementId": "R3",
+   "statement": "When the service is down, no reading is shown.",
+   "criterionId": "R3-AC1",
+   "criterion": "Given the service fails, then no reading and no message are shown, and the screen says the reading is unavailable.",
+   "testId": "T-R3-AC1",
+   "expected": "no reading, no message, \"unavailable\" shown",
+   "observed": "no reading, no message, \"unavailable\" shown",
+   "status": "pass",
+   "snapshot": "snapshots/T-R3-AC1.png"
+  }
+ ],
+ "dod": [
+  {
+   "id": "DOD-DS",
+   "title": "Design system only",
+   "status": "pass",
+   "evidence": "Stub: no off-system classes or styles found."
+  },
+  {
+   "id": "DOD-API",
+   "title": "Platform API only",
+   "status": "pass",
+   "evidence": "Stub: one call, through the client."
+  },
+  {
+   "id": "DOD-A11Y",
+   "title": "Accessibility",
+   "status": "pass",
+   "evidence": "Stub: no automated violations."
+  },
+  {
+   "id": "DOD-IU",
+   "title": "Intended use",
+   "status": "within",
+   "evidence": "Shows the reading and the message as given. Nothing flagged."
+  }
+ ],
+ "request": null,
+ "reviewedBy": null,
+ "released": false,
+ "stub": true
+}
