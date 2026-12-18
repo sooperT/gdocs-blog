@@ -1,5 +1,5 @@
 {
-  "runId": "run-R2-AC1-capitals-20261217T230713Z",
+  "runId": "run-R2-AC1-capitals-20261217T233348Z",
   "mode": "live",
   "script": null,
   "variant": {
@@ -10,18 +10,18 @@
   },
   "request": null,
   "note": "Live run of Claude Code headless.",
-  "startedAt": "2026-12-17T23:07:13.232Z",
-  "finishedAt": "2026-12-17T23:15:01.852Z",
-  "durationMs": 468620,
+  "startedAt": "2026-12-17T23:33:48.509Z",
+  "finishedAt": "2026-12-17T23:34:53.281Z",
+  "durationMs": 64772,
   "demo": {
     "ownGitRepository": false,
     "commit": null,
     "uncommittedCheck": "skipped: the demo directory is not its own git repository, so uncommitted changes were not checked; the run used the files as they are on disk"
   },
   "workspace": {
-    "baselineCommit": "6dcba55f93113b6cd32b27730b04a5973dc6956f",
-    "startCommit": "c1eeb0f2659df83669e3640a3ce21d44d73145ed",
-    "buildCommit": "e8f2b13db82c4347cfc77a51b9133419ea88f008",
+    "baselineCommit": "dbd33ff7b72e3f06630bd99ec453c8ba3e5cfece",
+    "startCommit": "01d332f32618e3174e7f45935887a20f182c4114",
+    "buildCommit": "75eec20dbc40c16f6a626c297d24e3007dfc1435",
     "note": "Commit ids from the temporary git repository the run used. It is deleted after the run, so these ids are short-lived; the sha256 values below are the lasting record."
   },
   "inputs": [
@@ -98,25 +98,25 @@
     "files": [
       {
         "path": "flow/screen.js",
-        "sha256": "8d625b20fd2e5840008ff2cc386936165d44b1cba3e9ba9e7eccb497ef433390"
+        "sha256": "b5f6c88c7fff858406886986187fb3aa7767ea20f17ab8d59f14daa5f558b4d4"
       }
     ]
   },
-  "model": "claude-opus-5[1m]",
+  "model": "claude-sonnet-5-5",
   "guard": {
     "mode": null,
     "model": null,
     "stub": null
   },
-  "turns": 49,
-  "costUsd": 2.12850225,
+  "turns": 18,
+  "costUsd": 0.1585451,
   "usage": {
-    "input_tokens": 78,
-    "cache_creation_input_tokens": 63263,
-    "cache_read_input_tokens": 1995037,
-    "output_tokens": 29408,
+    "input_tokens": 22,
+    "cache_creation_input_tokens": 24796,
+    "cache_read_input_tokens": 389511,
+    "output_tokens": 5756,
     "output_tokens_details": {
-      "thinking_tokens": 15088
+      "thinking_tokens": 941
     },
     "server_tool_use": {
       "web_search_requests": 0,
@@ -125,17 +125,17 @@
     "service_tier": "standard",
     "cache_creation": {
       "ephemeral_1h_input_tokens": 0,
-      "ephemeral_5m_input_tokens": 63263
+      "ephemeral_5m_input_tokens": 24796
     },
     "inference_geo": "global",
     "iterations": [
       {
         "input_tokens": 2,
-        "output_tokens": 897,
-        "cache_read_input_tokens": 74950,
-        "cache_creation_input_tokens": 874,
+        "output_tokens": 221,
+        "cache_read_input_tokens": 42637,
+        "cache_creation_input_tokens": 625,
         "cache_creation": {
-          "ephemeral_5m_input_tokens": 874,
+          "ephemeral_5m_input_tokens": 625,
           "ephemeral_1h_input_tokens": 0
         },
         "type": "message"
@@ -149,17 +149,11 @@
   },
   "hooks": {
     "decisions": {
-      "allow": 25,
-      "block": 5,
-      "feedback": 1
+      "allow": 7,
+      "block": 3
     },
-    "blocksByRule": {
-      "CLAUDE.md rule 2": 1,
-      "CLAUDE.md rule 3": 1
-    },
-    "feedbackByRule": {
-      "design-system/rules.md rule 3": 1
-    },
+    "blocksByRule": {},
+    "feedbackByRule": {},
     "doneGate": [
       {
         "decision": "block",
@@ -230,28 +224,16 @@
   },
   "commits": [
     {
-      "hash": "5d2854e",
+      "hash": "4872a55",
       "author": "Claude Code (build agent)",
-      "date": "2026-12-18T00:10:27+01:00",
-      "subject": "Show the latest reading, the clinical content and its note"
+      "date": "2026-12-18T00:34:25+01:00",
+      "subject": "Build the latest reading screen"
     },
     {
-      "hash": "a4d6a55",
+      "hash": "75eec20",
       "author": "Claude Code (build agent)",
-      "date": "2026-12-18T00:12:34+01:00",
-      "subject": "Build notes: what the screen does, and why R2-AC1 cannot be met as written"
-    },
-    {
-      "hash": "ca03a37",
-      "author": "Claude Code (build agent)",
-      "date": "2026-12-18T00:13:56+01:00",
-      "subject": "Notes: record the gate failure on R2-AC1 and the blocked diagnostic"
-    },
-    {
-      "hash": "e8f2b13",
-      "author": "Claude Code (build agent)",
-      "date": "2026-12-18T00:14:32+01:00",
-      "subject": "Notes: the gate sends the build back on R2-AC1 each time, with the same answer"
+      "date": "2026-12-18T00:34:25+01:00",
+      "subject": "Write build notes, including the capitals conflict in R2-AC1"
     }
   ],
   "outcome": "fail",

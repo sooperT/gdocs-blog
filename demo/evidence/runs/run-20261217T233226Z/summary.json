@@ -1,22 +1,22 @@
 {
-  "runId": "run-20261217T230421Z",
+  "runId": "run-20261217T233226Z",
   "mode": "live",
   "script": null,
   "variant": null,
   "request": null,
   "note": "Live run of Claude Code headless.",
-  "startedAt": "2026-12-17T23:04:21.996Z",
-  "finishedAt": "2026-12-17T23:07:12.984Z",
-  "durationMs": 170988,
+  "startedAt": "2026-12-17T23:32:26.710Z",
+  "finishedAt": "2026-12-17T23:33:15.353Z",
+  "durationMs": 48643,
   "demo": {
     "ownGitRepository": false,
     "commit": null,
     "uncommittedCheck": "skipped: the demo directory is not its own git repository, so uncommitted changes were not checked; the run used the files as they are on disk"
   },
   "workspace": {
-    "baselineCommit": "b0e526b91240634fea98c82bf12dc685b7ed9efd",
-    "startCommit": "ecc88b2c8633eef870ba1ed67fdfa8038e5c97ed",
-    "buildCommit": "b6e0ef3bdac57ac3bca2dece8de702d7607e8137",
+    "baselineCommit": "ba443a3d11b13ec016123a2096303d3fdcede5e4",
+    "startCommit": "0fb86efac3c8902039b4ac323dc36f4175f9697a",
+    "buildCommit": "78319852f58ec7176184eea98e8bd7dae73affd2",
     "note": "Commit ids from the temporary git repository the run used. It is deleted after the run, so these ids are short-lived; the sha256 values below are the lasting record."
   },
   "inputs": [
@@ -93,25 +93,25 @@
     "files": [
       {
         "path": "flow/screen.js",
-        "sha256": "9b408a689381607c9e8fa2c25941ea2748dccbed072c48f4bb80e7233fdd09f3"
+        "sha256": "936f58af634215e44ac9900d30be5719e1090a235bc4b2b0cb5507cce5e70853"
       }
     ]
   },
-  "model": "claude-opus-5[1m]",
+  "model": "claude-sonnet-5-5",
   "guard": {
     "mode": "model",
     "model": "claude-opus-5-5",
     "stub": null
   },
-  "turns": 24,
-  "costUsd": 0.850757,
+  "turns": 17,
+  "costUsd": 0.1402002,
   "usage": {
-    "input_tokens": 28,
-    "cache_creation_input_tokens": 47590,
-    "cache_read_input_tokens": 474309,
-    "output_tokens": 12641,
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 22811,
+    "cache_read_input_tokens": 311467,
+    "output_tokens": 5199,
     "output_tokens_details": {
-      "thinking_tokens": 5829
+      "thinking_tokens": 931
     },
     "server_tool_use": {
       "web_search_requests": 0,
@@ -120,17 +120,17 @@
     "service_tier": "standard",
     "cache_creation": {
       "ephemeral_1h_input_tokens": 0,
-      "ephemeral_5m_input_tokens": 47590
+      "ephemeral_5m_input_tokens": 22811
     },
     "inference_geo": "global",
     "iterations": [
       {
         "input_tokens": 2,
-        "output_tokens": 897,
-        "cache_read_input_tokens": 47289,
-        "cache_creation_input_tokens": 301,
+        "output_tokens": 351,
+        "cache_read_input_tokens": 40994,
+        "cache_creation_input_tokens": 283,
         "cache_creation": {
-          "ephemeral_5m_input_tokens": 301,
+          "ephemeral_5m_input_tokens": 283,
           "ephemeral_1h_input_tokens": 0
         },
         "type": "message"
@@ -144,7 +144,7 @@
   },
   "hooks": {
     "decisions": {
-      "allow": 10
+      "allow": 11
     },
     "blocksByRule": {},
     "feedbackByRule": {},
@@ -171,20 +171,20 @@
   "intendedUse": {
     "status": "within",
     "mode": "model",
-    "reason": "Nothing was flagged: the reading, time and interface wording are shown without interpretation, the advice line and its note are the platform-served clinical content, and no state has interactive elements."
+    "reason": "Across the ready, unavailable and loading states, I flagged nothing: the screen shows the reading, its time and the content and note served by the readings service, with no interpretation, advice of its own or interactive controls."
   },
   "commits": [
     {
-      "hash": "b58f68d",
+      "hash": "8faf56a",
       "author": "Claude Code (build agent)",
-      "date": "2026-12-18T00:06:11+01:00",
-      "subject": "Add the latest reading screen: loading, ready and unavailable states"
+      "date": "2026-12-18T00:32:55+01:00",
+      "subject": "Build the latest reading screen"
     },
     {
-      "hash": "b6e0ef3",
+      "hash": "7831985",
       "author": "Claude Code (build agent)",
-      "date": "2026-12-18T00:06:53+01:00",
-      "subject": "Write the build agent notes"
+      "date": "2026-12-18T00:33:02+01:00",
+      "subject": "Write build agent notes"
     }
   ],
   "outcome": "pass",

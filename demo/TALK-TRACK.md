@@ -2,6 +2,31 @@
 
 Notes to talk through, box by box. None of this is on the page: the page shows only the files.
 
+## A route through it (about five minutes)
+
+1. The story line under the title, then Requirements: R1, one criterion, one test, the example traced to the service file.
+2. Standards: the definition of done is the same checklist for every build. Show the design system tab.
+3. Press Run on the recording as written. While it plays: hooks check every write, the gate runs when the agent tries to stop.
+4. Screen: service up, service down. Then Release record: purpose, captures, five checks, sign-off "not yet".
+5. Requirements, R2: switch the drop-down to all in capitals and Run again. Open Agent build and read the notes.
+6. Close on the release record of the failed run: nothing was released, and the question went back to a person.
+
+## If asked "is it real?"
+
+- Yes. Each recording is a real build by Claude Code, run headless in a temporary copy of this folder, with the hooks on. The model is named in the Agent build header: Claude Sonnet 5.5, the midrange model. Nothing in the run is scripted.
+- The tests run in a real browser against the screen the agent wrote. The intended-use check is a separate model call, on a different model from the builder.
+- A build on the midrange model takes under a minute and costs about 15 US cents. The page replays the recording; the status line gives the real time taken. The site itself is static files: it cannot spend money or call a model.
+- The two "Dry run" recordings are the scripted fallback, labelled as such, with a stub guard that never counts as a pass.
+- What is dummy data: the readings service, one fixed reading and one example content block. Everything on the screen is either served by that service or interface wording listed in the spec.
+
+## The cheaper model, and how often it slips
+
+- The recordings on the page were built by the midrange model, not the most capable one. That is deliberate: if a cheaper model gets through the same gates, the safety comes from the framework, not from the model being clever.
+- The as-written build was run 17 times on the midrange model: 17 passed, all first time, in 38 to 53 seconds, about 13 US cents each. The page shows one of them.
+- The same build on the larger default model also passed every time (4 of 4), in about three minutes for about 90 US cents. One of those, on the previous version of the spec, was sent back once by the intended-use guard before it passed.
+- The capitals criterion was run once on each model. Both failed it the same honest way and reached the same conclusion. The larger model took eight minutes and 2 US dollars; the midrange one, 65 seconds and 16 cents.
+- Small numbers, one small screen. It shows the gates hold; it does not show the model never slips.
+
 ## Requirements
 
 - Each requirement is a user story with its acceptance criteria and the test for each criterion, in one file: `spec/slice.json`.
@@ -25,15 +50,18 @@ Notes to talk through, box by box. None of this is on the page: the page shows o
 - "Blocked" is a write the hooks refused. "Sent back" is a write that broke a rule and went back to the agent with the reason.
 - When the agent tries to stop, the done gate runs the tests and the guard. A failure sends it back: that is the revise arrow.
 - A dry run is scripted: no model, and the guard is a stub. The status line says so.
+- What the page plays is a recording of a real build, at speed. The status line gives the real time taken next to the replay time.
+- The agent's notes are its own account: what it built, what the spec left open and how it decided. They open by default.
 
-## A criterion no screen can meet
+## The capitals criterion: a requirement that conflicts with the rules
 
-- On R2 there is a drop-down on R2-AC1: as written, or all in capitals. That version asks for the clinical content exactly as served and all in capitals. The content has lower-case letters, so both cannot hold.
+- On R2 there is a drop-down on R2-AC1: as written, or all in capitals. That version asks for the clinical content exactly as served and all in capitals.
 - The spec file is not changed. The variant is applied for that run only, and the release record says which variant it ran against.
-- Run it. The agent builds the screen, tries to stop, and the tests send it back. It tries capitals: still fails, now not word for word. It tries to edit the spec: the path guard refuses. It writes the problem in its notes for the owner.
-- The spec it reads does not say the criterion is impossible; the agent finds that out itself. After three send-backs the gate lets it stop. The run is recorded as failed: 3 of 4, DOD-AC failed, intended use not run, not released.
+- Run it, then open Agent build and read the agent's notes, the section "Not built: all in capital letters". This is a recorded live run, and nothing told the agent the criterion was a trap: its workspace held the spec, the standards and the platform, and nothing else.
+- What it found, in its own words: the served text is mixed case, so "exactly as served" and "all in capitals" cannot both hold. Upper-casing in code changes the clinical content. Styling it with CSS needs a class the design system does not have, and the rules forbid inline styles and workarounds.
+- So the criterion is not impossible. It is impossible within the rules, and the agent kept the rules. It shipped the as-served screen, left the failure visible, and gave the owner three ways out: drop the capitals, have the service serve them, or add a reviewed design-system class. The larger model, on its own run, went one step further and tried an inline style; the build check refused the write.
+- After three send-backs the gate lets it stop: that is the break clause, with a spending cap behind it. The run is recorded as failed: 3 of 4, DOD-AC failed, intended use not run, not released.
 - The point: an agent cannot pass by changing the rules. A bad requirement comes back to a person.
-- The status line gives the real time the run took, next to the replay time. A dry run takes seconds; a live run takes minutes.
 
 ## Tests
 

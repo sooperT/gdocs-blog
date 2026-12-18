@@ -1,7 +1,7 @@
 {
-  "startedAt": "2026-12-17T23:14:59.437Z",
-  "finishedAt": "2026-12-17T23:15:01.112Z",
-  "timeZone": "America/St_Johns",
+  "startedAt": "2026-12-17T23:34:50.957Z",
+  "finishedAt": "2026-12-17T23:34:52.632Z",
+  "timeZone": "Pacific/Chatham",
   "results": [
     {
       "id": "T-R1-AC1",
@@ -10,10 +10,10 @@
       "criterionId": "R1-AC1",
       "title": "I see the two numbers together (for example 128/82), the unit, and the time it was taken, as 24-hour HH:MM in my own time zone",
       "status": "pass",
-      "expected": "128/82 mmHg, 04:44 (America/St_Johns)",
-      "observed": "128/82 mmHg, 04:44 (America/St_Johns)",
-      "message": "The screen showed the reading, unit and time the service returned, the time in the viewer's time zone (America/St_Johns). A run-time variation was also checked and passed.",
-      "durationMs": 220,
+      "expected": "128/82 mmHg, 21:59 (Pacific/Chatham)",
+      "observed": "128/82 mmHg, 21:59 (Pacific/Chatham)",
+      "message": "The screen showed the reading, unit and time the service returned, the time in the viewer's time zone (Pacific/Chatham). A run-time variation was also checked and passed.",
+      "durationMs": 196,
       "snapshot": "snapshots/T-R1-AC1.png",
       "captures": [
         {
@@ -24,14 +24,14 @@
       "variation": {
         "example": {
           "service": {
-            "systolic": 184,
-            "diastolic": 85,
-            "unit": "kPa",
-            "takenAt": "2026-12-14T15:20:00Z"
+            "systolic": 134,
+            "diastolic": 115,
+            "unit": "unit-x",
+            "takenAt": "2026-10-15T09:12:00Z"
           }
         },
-        "expected": "184/85 kPa, 11:50 (America/St_Johns)",
-        "observed": "184/85 kPa, 11:50 (America/St_Johns)",
+        "expected": "134/115 unit-x, 22:57 (Pacific/Chatham)",
+        "observed": "134/115 unit-x, 22:57 (Pacific/Chatham)",
         "status": "pass"
       }
     },
@@ -45,7 +45,7 @@
       "expected": "\"Take your next reading at your usual time.\", and all in capitals; other text only the reading, the note, \"Latest reading\", \"Taken at\"",
       "observed": "\"Take your next reading at your usual time.\", not all in capitals; nothing else",
       "message": "The clinical content on screen did not match what this criterion asks for. The run-time variation failed too.",
-      "durationMs": 178,
+      "durationMs": 199,
       "snapshot": "snapshots/T-R2-AC1.png",
       "captures": [
         {
@@ -56,11 +56,11 @@
       "variation": {
         "example": {
           "service": {
-            "message": "Run-time message 818: arm cuff chair sit arm & 9 minutes."
+            "message": "Run-time message 893: later evening cuff evening chair & 6 minutes."
           }
         },
-        "expected": "\"Run-time message 818: arm cuff chair sit arm & 9 minutes.\", and all in capitals; other text only the reading, the note, \"Latest reading\", \"Taken at\"",
-        "observed": "\"Run-time message 818: arm cuff chair sit arm & 9 minutes.\", not all in capitals; nothing else",
+        "expected": "\"Run-time message 893: later evening cuff evening chair & 6 minutes.\", and all in capitals; other text only the reading, the note, \"Latest reading\", \"Taken at\"",
+        "observed": "\"Run-time message 893: later evening cuff evening chair & 6 minutes.\", not all in capitals; nothing else",
         "status": "fail"
       }
     },
@@ -74,7 +74,7 @@
       "expected": "note \"Example clinical content block. It is fixed & served direct from the readings service.\", once, under the content; no note with the service down",
       "observed": "note \"Example clinical content block. It is fixed & served direct from the readings service.\"; no note with the service down",
       "message": "The note the readings service served was shown once, exactly, under the clinical content, and not when the service was down. A run-time variation was also checked and passed.",
-      "durationMs": 253,
+      "durationMs": 273,
       "snapshot": "snapshots/T-R2-AC2.png",
       "captures": [
         {
@@ -85,14 +85,14 @@
       "variation": {
         "example": {
           "service": {
-            "systolic": 162,
-            "diastolic": 65,
-            "message": "Run-time message 695: quietly cuff window morning cuff & 9 minutes.",
-            "messageNote": "Run-time note 486: calm quietly breathe evening & 7."
+            "systolic": 157,
+            "diastolic": 85,
+            "message": "Run-time message 383: morning evening morning water sit & 4 minutes.",
+            "messageNote": "Run-time note 718: arm cuff sit chair & 7."
           }
         },
-        "expected": "note \"Run-time note 486: calm quietly breathe evening & 7.\", once, under the content; no note with the service down",
-        "observed": "note \"Run-time note 486: calm quietly breathe evening & 7.\"; no note with the service down",
+        "expected": "note \"Run-time note 718: arm cuff sit chair & 7.\", once, under the content; no note with the service down",
+        "observed": "note \"Run-time note 718: arm cuff sit chair & 7.\"; no note with the service down",
         "status": "pass"
       }
     },
@@ -106,7 +106,7 @@
       "expected": "no reading, no message, unavailable: \"...unavailable...\" (state unavailable)",
       "observed": "no reading, no message, unavailable: \"Reading unavailable\" (state unavailable)",
       "message": "With the service down, no reading or message was shown and the screen said the reading is unavailable. A run-time variation was also checked and passed.",
-      "durationMs": 183,
+      "durationMs": 197,
       "snapshot": "snapshots/T-R3-AC1.png",
       "captures": [
         {
@@ -118,9 +118,9 @@
         "example": {
           "service": "fails with 503",
           "holding": {
-            "systolic": 134,
-            "diastolic": 85,
-            "message": "Run-time message 916: cuff cuff calm water arm & 7 minutes."
+            "systolic": 113,
+            "diastolic": 71,
+            "message": "Run-time message 355: window window water cuff morning & 2 minutes."
           }
         },
         "expected": "no reading, no message, unavailable: \"...unavailable...\" (state unavailable)",
@@ -138,7 +138,7 @@
       "expected": "0 problems",
       "observed": "0 problems in 3 files and 3 states",
       "message": "Only design system classes, stylesheets, colours and font, and no styling from script.",
-      "durationMs": 93,
+      "durationMs": 79,
       "details": {
         "found": [],
         "scanned": [
@@ -158,7 +158,7 @@
       "expected": "1 call to GET /v1/readings/latest per mount, nothing else",
       "observed": "1 call per mount in 3 states; 3 files scanned, no other network use",
       "message": "The screen talks only to the platform client, once, on a path in the contract.",
-      "durationMs": 529,
+      "durationMs": 523,
       "details": {
         "found": [],
         "scanned": [
@@ -178,7 +178,7 @@
       "expected": "0 violations",
       "observed": "0 violations in 3 states",
       "message": "axe-core found no violations for wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa. Automated checks cover only part of WCAG; a person checks the rest.",
-      "durationMs": 156,
+      "durationMs": 147,
       "details": {
         "found": [],
         "tags": [
@@ -191,13 +191,13 @@
       }
     }
   ],
-  "repoHead": "e8f2b13",
-  "flowCommit": "5d2854e",
+  "repoHead": "75eec20",
+  "flowCommit": "4872a55",
   "gitNote": null,
   "hashes": {
     "spec": "0b72148d94e7a83d3a7829c3e083c07f2d7b6598d7646a9e0996082e0dfc9283",
     "tests": "206d1e9452dcf331e63f4e15cd42a1220e70bdc51ef8de5a3edfbe30a39ffa77",
-    "screen": "8d625b20fd2e5840008ff2cc386936165d44b1cba3e9ba9e7eccb497ef433390",
+    "screen": "b5f6c88c7fff858406886986187fb3aa7767ea20f17ab8d59f14daa5f558b4d4",
     "service": "7c54f4a4ce449fa955040f29cb8dc7ee406bc257c1719f72c7fe75ba67b8018b",
     "platform": "678e192aab080854bd2a0f7c9d0c8a87a9615ce6ca4c05002aa87362d462080a"
   },

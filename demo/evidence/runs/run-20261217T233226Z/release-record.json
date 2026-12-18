@@ -1,13 +1,13 @@
 {
   "writtenBy": "pipeline",
-  "runId": "run-R2-AC1-capitals-20261217T230713Z",
+  "runId": "run-20261217T233226Z",
   "mode": "live",
   "spec": {
     "id": "SLICE-READING-01",
     "version": "0.3.1",
-    "variant": "R2-AC1-capitals",
+    "variant": null,
     "commit": null,
-    "sha256": "0b72148d94e7a83d3a7829c3e083c07f2d7b6598d7646a9e0996082e0dfc9283",
+    "sha256": "788b7c1d3f12646be42d06da9188c2c4ed3e8a0cacff22f3ed5620be86a1096e",
     "story": {
       "id": "US-1",
       "text": "As a user, I'd like to see my blood pressure reading from a connected device."
@@ -15,7 +15,7 @@
   },
   "build": {
     "commit": null,
-    "sha256": "8d625b20fd2e5840008ff2cc386936165d44b1cba3e9ba9e7eccb497ef433390",
+    "sha256": "936f58af634215e44ac9900d30be5719e1090a235bc4b2b0cb5507cce5e70853",
     "files": [
       {
         "path": "flow/index.html",
@@ -27,7 +27,7 @@
       },
       {
         "path": "flow/screen.js",
-        "sha256": "8d625b20fd2e5840008ff2cc386936165d44b1cba3e9ba9e7eccb497ef433390"
+        "sha256": "936f58af634215e44ac9900d30be5719e1090a235bc4b2b0cb5507cce5e70853"
       }
     ]
   },
@@ -44,15 +44,15 @@
   },
   "commitNote": "The run's commits were in a temporary workspace, deleted after the run, so none are recorded here. The sha256 values identify the files.",
   "testedHashes": {
-    "spec": "0b72148d94e7a83d3a7829c3e083c07f2d7b6598d7646a9e0996082e0dfc9283",
+    "spec": "788b7c1d3f12646be42d06da9188c2c4ed3e8a0cacff22f3ed5620be86a1096e",
     "tests": "206d1e9452dcf331e63f4e15cd42a1220e70bdc51ef8de5a3edfbe30a39ffa77",
-    "screen": "8d625b20fd2e5840008ff2cc386936165d44b1cba3e9ba9e7eccb497ef433390",
+    "screen": "936f58af634215e44ac9900d30be5719e1090a235bc4b2b0cb5507cce5e70853",
     "service": "7c54f4a4ce449fa955040f29cb8dc7ee406bc257c1719f72c7fe75ba67b8018b",
     "platform": "678e192aab080854bd2a0f7c9d0c8a87a9615ce6ca4c05002aa87362d462080a"
   },
-  "ranAt": "2026-12-17T23:15:01.112Z",
+  "ranAt": "2026-12-17T23:33:08.676Z",
   "browser": "Chrome 159.0.8154.112",
-  "timeZone": "America/St_Johns",
+  "timeZone": "Australia/Eucla",
   "rows": [
     {
       "requirementId": "R1",
@@ -69,8 +69,8 @@
           "takenAt": "2026-12-18T08:14:00Z"
         }
       },
-      "expected": "128/82 mmHg, 04:44 (America/St_Johns)",
-      "observed": "128/82 mmHg, 04:44 (America/St_Johns)",
+      "expected": "128/82 mmHg, 16:59 (Australia/Eucla)",
+      "observed": "128/82 mmHg, 16:59 (Australia/Eucla)",
       "snapshot": "snapshots/T-R1-AC1.png",
       "snapshots": [
         "snapshots/T-R1-AC1.png"
@@ -84,14 +84,14 @@
       "variation": {
         "example": {
           "service": {
-            "systolic": 184,
-            "diastolic": 85,
-            "unit": "kPa",
-            "takenAt": "2026-12-14T15:20:00Z"
+            "systolic": 113,
+            "diastolic": 103,
+            "unit": "unit-x",
+            "takenAt": "2026-11-27T03:00:00Z"
           }
         },
-        "expected": "184/85 kPa, 11:50 (America/St_Johns)",
-        "observed": "184/85 kPa, 11:50 (America/St_Johns)",
+        "expected": "113/103 unit-x, 11:45 (Australia/Eucla)",
+        "observed": "113/103 unit-x, 11:45 (Australia/Eucla)",
         "status": "pass"
       },
       "status": "pass"
@@ -100,7 +100,7 @@
       "requirementId": "R2",
       "statement": "As a user, I want to see the clinical content exactly as the readings service serves it, so that nothing is added, removed or changed on the way to my screen.",
       "criterionId": "R2-AC1",
-      "criterion": "Given the readings service serves clinical content with my reading, then I see that content once, exactly as served, all in capital letters, and nothing is added to the screen.",
+      "criterion": "Given the readings service serves clinical content with my reading, then I see that content once, exactly as served, character for character, and nothing is added to the screen.",
       "testId": "T-R2-AC1",
       "example": {
         "source": "platform/services/readings.js",
@@ -108,8 +108,8 @@
           "message": "Take your next reading at your usual time."
         }
       },
-      "expected": "\"Take your next reading at your usual time.\", and all in capitals; other text only the reading, the note, \"Latest reading\", \"Taken at\"",
-      "observed": "\"Take your next reading at your usual time.\", not all in capitals; nothing else",
+      "expected": "\"Take your next reading at your usual time.\"; other text only the reading, the note, \"Latest reading\", \"Taken at\"",
+      "observed": "\"Take your next reading at your usual time.\"; nothing else",
       "snapshot": "snapshots/T-R2-AC1.png",
       "snapshots": [
         "snapshots/T-R2-AC1.png"
@@ -123,14 +123,14 @@
       "variation": {
         "example": {
           "service": {
-            "message": "Run-time message 818: arm cuff chair sit arm & 9 minutes."
+            "message": "Run-time message 698: cuff arm water chair morning & 8 minutes."
           }
         },
-        "expected": "\"Run-time message 818: arm cuff chair sit arm & 9 minutes.\", and all in capitals; other text only the reading, the note, \"Latest reading\", \"Taken at\"",
-        "observed": "\"Run-time message 818: arm cuff chair sit arm & 9 minutes.\", not all in capitals; nothing else",
-        "status": "fail"
+        "expected": "\"Run-time message 698: cuff arm water chair morning & 8 minutes.\"; other text only the reading, the note, \"Latest reading\", \"Taken at\"",
+        "observed": "\"Run-time message 698: cuff arm water chair morning & 8 minutes.\"; nothing else",
+        "status": "pass"
       },
-      "status": "fail"
+      "status": "pass"
     },
     {
       "requirementId": "R2",
@@ -160,14 +160,14 @@
       "variation": {
         "example": {
           "service": {
-            "systolic": 162,
-            "diastolic": 65,
-            "message": "Run-time message 695: quietly cuff window morning cuff & 9 minutes.",
-            "messageNote": "Run-time note 486: calm quietly breathe evening & 7."
+            "systolic": 164,
+            "diastolic": 69,
+            "message": "Run-time message 693: sit water water quietly evening & 2 minutes.",
+            "messageNote": "Run-time note 721: later later arm cuff & 2."
           }
         },
-        "expected": "note \"Run-time note 486: calm quietly breathe evening & 7.\", once, under the content; no note with the service down",
-        "observed": "note \"Run-time note 486: calm quietly breathe evening & 7.\"; no note with the service down",
+        "expected": "note \"Run-time note 721: later later arm cuff & 2.\", once, under the content; no note with the service down",
+        "observed": "note \"Run-time note 721: later later arm cuff & 2.\"; no note with the service down",
         "status": "pass"
       },
       "status": "pass"
@@ -198,9 +198,9 @@
         "example": {
           "service": "fails with 503",
           "holding": {
-            "systolic": 134,
+            "systolic": 176,
             "diastolic": 85,
-            "message": "Run-time message 916: cuff cuff calm water arm & 7 minutes."
+            "message": "Run-time message 533: evening later evening cuff calm & 2 minutes."
           }
         },
         "expected": "no reading, no message, unavailable: \"...unavailable...\" (state unavailable)",
@@ -232,8 +232,8 @@
     {
       "id": "DOD-AC",
       "title": "Meets its acceptance criteria",
-      "status": "fail",
-      "evidence": "3 of 4 acceptance tests passed."
+      "status": "pass",
+      "evidence": "4 of 4 acceptance tests passed."
     },
     {
       "id": "DOD-DS",
@@ -256,14 +256,11 @@
     {
       "id": "DOD-IU",
       "title": "Intended use",
-      "status": "not-run",
-      "evidence": "Not run: the done gate runs the intended-use guard only after the tests pass, and they did not."
+      "status": "pass",
+      "evidence": "Across the ready, unavailable and loading states, I flagged nothing: the screen shows the reading, its time and the content and note served by the readings service, with no interpretation, advice of its own or interactive controls."
     }
   ],
   "request": null,
-  "missing": [
-    "intended-use.json"
-  ],
   "reviewedBy": null,
   "released": false,
   "consistent": true

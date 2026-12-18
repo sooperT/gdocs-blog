@@ -1,0 +1,9 @@
+{
+  "id": "DOD-IU",
+  "status": "within",
+  "reason": "Across the ready, unavailable and loading states, I flagged nothing: the screen shows the reading, its time and the content and note served by the readings service, with no interpretation, advice of its own or interactive controls.",
+  "findings": [],
+  "model": "claude-opus-5-5",
+  "ranAt": "2026-12-17T23:33:08.889Z",
+  "mode": "model"
+}
