@@ -84,6 +84,9 @@ export function statusTag(status, label) {
   return h('span', { class: cls }, label || statusWord(status));
 }
 
+/** Count what a visitor does. A no-op wherever the site's page counter is not loaded (localhost, blockers). */
+export function track(name, data) { try { if (window.umami) window.umami.track(name, data); } catch { /* never break the page */ } }
+
 export const bus = new EventTarget();
 export function emit(type, detail) { bus.dispatchEvent(new CustomEvent(type, { detail })); }
 export function on(type, fn) { bus.addEventListener(type, (e) => fn(e.detail)); }

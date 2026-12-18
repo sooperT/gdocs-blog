@@ -3,7 +3,7 @@ import { h } from './util.js';
 import { loadInputs, loadRun, pickRun, specFor, dodRows, criteria, shownInputs, RUNS, STUBS, params } from './data.js';
 import { runSource, liveSource, liveUrlAllowed, normaliseAll } from './run-source.js';
 import { openPanel, closePanel, currentPanel, refreshPanel, initPanels } from './panels.js';
-import { load } from './util.js';
+import { load, track } from './util.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -339,6 +339,7 @@ async function play() {
   if (S.playing) return;
   const entry = pickRun(S.inputs.runs, S.variant);
   if (!entry) return;
+  track('demo-run', { variant: S.variant || 'as-written' });
   S.playing = true; // clear the boxes at once, before the run's files arrive
   S.prog = fresh();
   drawStatuses();
@@ -403,6 +404,7 @@ function finish(liveTruth) {
   runButton();
   const outcome = S.shown && S.shown.entry && OUTCOME[S.shown.entry.outcome];
   status(`${liveTruth || timeLine(S.shown, 'done')}. Finished${outcome ? `: ${outcome}` : ''}. Not reviewed.`, true);
+  track('demo-finished', { variant: S.variant || 'as-written', watched: S.skipped ? 'skipped' : 'to-the-end' });
   openPanel('release', { focus: false });
 }
 
@@ -442,6 +444,7 @@ async function main() {
     if (!b) return;
     if (S.playing) S.userPicked = true;
     const id = b.dataset.open;
+    if (currentPanel() !== id) track('demo-open', { box: id });
     if (currentPanel() === id) closePanel(true); else openPanel(id, { focus: true });
   });
   document.addEventListener('keydown', (e) => {
@@ -449,8 +452,8 @@ async function main() {
   });
   $('detail-close').addEventListener('click', () => closePanel(true));
   $('run-play').addEventListener('click', () => play());
-  $('run-skip').addEventListener('click', () => { if (S.source) { S.skipped = true; S.source.skip(); } });
-  $('run-reset').addEventListener('click', reset);
+  $('run-skip').addEventListener('click', () => { track('demo-skip'); if (S.source) { S.skipped = true; S.source.skip(); } });
+  $('run-reset').addEventListener('click', () => { track('demo-reset'); reset(); });
 
   const clean = pickRun(S.inputs.runs, S.variant);
   runButton();

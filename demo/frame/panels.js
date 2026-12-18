@@ -1,5 +1,5 @@
 // The detail panel: the real data behind the clicked box. One short source line, then the data. No prose of our own.
-import { h, fmtTime } from './util.js';
+import { h, fmtTime, track } from './util.js';
 import { renderMarkdown } from './md.js';
 import { dodRows, reviewRows, criteria, shownInputs, sourceOf, FLOW } from './data.js';
 
@@ -31,6 +31,7 @@ function more(label, fill, cls = '', open = false) {
   let done = false;
   const show = () => { if (d.open && !done) { done = true; const out = fill(); body.replaceChildren(...(Array.isArray(out) ? out : [out])); } };
   d.addEventListener('toggle', show);
+  d.firstChild.addEventListener('click', () => { if (!d.open) track('demo-unfold', { what: label }); });
   if (open) { d.open = true; show(); }
   return d;
 }
@@ -52,7 +53,7 @@ function testLink(testId, requirementId, criterionId) {
   const req = requirementId || (/R\d+/.exec(String(testId || '')) || [null])[0];
   if (!testId) return h('span', { class: 'mono dim' }, 'none');
   return h('button', { type: 'button', class: 'idlink mono', title: req ? `Open ${req} in Requirements` : '',
-    onclick: () => { if (S.playing) S.userPicked = true; reqTab = req; targetCriterion = criterionId || null; openPanel('requirements', { focus: true }); } }, testId);
+    onclick: () => { track('demo-trace', { test: testId }); if (S.playing) S.userPicked = true; reqTab = req; targetCriterion = criterionId || null; openPanel('requirements', { focus: true }); } }, testId);
 }
 
 /** The example a test sets up, as compact text: the service answer it uses. */
@@ -97,6 +98,7 @@ const variantFor = (criterionId) => ((S.inputs && S.inputs.variants) || []).find
 function variantSelect(v, reqId) {
   const sel = h('select', { id: 'ac-variant', class: 'ac-variant', 'aria-label': `${v.criterionId} wording`,
     onchange: (e) => {
+      track('demo-variant', { variant: e.target.value || 'as-written' });
       const y = window.scrollY;
       S.onVariant(e.target.value || null); // clears the page, as Reset does
       reqTab = reqId; targetCriterion = null;
@@ -130,7 +132,7 @@ const PANELS = {
     if (!reqTab || !spec.requirements.some((r) => r.id === reqTab)) reqTab = spec.requirements[0] && spec.requirements[0].id;
     const tabs = h('div', { class: 'tabs', role: 'tablist', 'aria-label': 'Requirements' }, spec.requirements.map((r) =>
       h('button', { type: 'button', role: 'tab', id: `rt-${r.id}`, 'aria-selected': String(r.id === reqTab), 'aria-controls': 'rt-panel', tabindex: r.id === reqTab ? '0' : '-1',
-        onclick: () => { reqTab = r.id; refreshPanel(); document.getElementById(`rt-${r.id}`).focus(); } }, r.id)));
+        onclick: () => { track('demo-tab', { tab: r.id }); reqTab = r.id; refreshPanel(); document.getElementById(`rt-${r.id}`).focus(); } }, r.id)));
     tabs.addEventListener('keydown', (e) => {
       const ids = spec.requirements.map((r) => r.id); const i = ids.indexOf(reqTab);
       const n = e.key === 'ArrowRight' ? ids[(i + 1) % ids.length] : e.key === 'ArrowLeft' ? ids[(i - 1 + ids.length) % ids.length] : null;
@@ -171,7 +173,7 @@ const PANELS = {
     const TABS = [['dod', 'Definition of done'], ['ds', 'Design system'], ['a11y', 'Accessibility']];
     const pick = (id) => { stdTab = id; refreshPanel(); const b = document.getElementById(`st-${id}`); if (b) b.focus(); };
     const tabs = h('div', { class: 'tabs', role: 'tablist', 'aria-label': 'Standards' }, TABS.map(([id, label]) =>
-      h('button', { type: 'button', role: 'tab', id: `st-${id}`, 'aria-selected': String(id === stdTab), 'aria-controls': 'st-panel', tabindex: id === stdTab ? '0' : '-1', onclick: () => pick(id) }, label)));
+      h('button', { type: 'button', role: 'tab', id: `st-${id}`, 'aria-selected': String(id === stdTab), 'aria-controls': 'st-panel', tabindex: id === stdTab ? '0' : '-1', onclick: () => { track('demo-tab', { tab: id }); pick(id); } }, label)));
     tabs.addEventListener('keydown', (e) => {
       const ids = TABS.map((t) => t[0]); const i = ids.indexOf(stdTab);
       const n = e.key === 'ArrowRight' ? ids[(i + 1) % ids.length] : e.key === 'ArrowLeft' ? ids[(i - 1 + ids.length) % ids.length] : null;
@@ -467,6 +469,7 @@ async function mountPhone(host) {
   const frame = h('div', { class: 'phone' });
   const btn = (label, fail) => h('button', { type: 'button', class: 'btn btn--small', 'aria-pressed': String(!fail), 'data-fail': String(fail), onclick: async () => {
     const app = me.app; if (!app) return;
+    track('demo-service', { state: fail ? 'down' : 'up' });
     host.querySelectorAll('[data-fail]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.fail === String(fail))));
     const before = document.activeElement;
     try { await app.remount({ fail }); } catch (e) { note.textContent = e.message; }
